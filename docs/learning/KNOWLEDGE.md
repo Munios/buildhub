@@ -19,3 +19,7 @@ Al finalizar tarea registrar fecha, ID, concepto, explicación breve, archivos r
 - En desarrollo, [index.html](../../index.html) carga [main.tsx](../../src/main.tsx), que monta [App.tsx](../../src/app/App.tsx) dentro de `#root`. La compilación empaqueta el código del navegador. Se comprobó que la vista compilada pide HTML, JavaScript, CSS y el símbolo SVG local.
 - En [App.tsx](../../src/app/App.tsx), `import.meta.env.BASE_URL` permite que la imagen se cargue tanto desde `/buildhub.svg` como desde `/buildhub/buildhub.svg`. Para practicar, abrir la pestaña Red del navegador, recargar la previsualización y localizar la petición del símbolo. Compararla con la del servidor de desarrollo.
 - La regla de `.gitignore` impedía versionar el perfil privado. La primera prueba HTTP local mostró que Vite sí lo servía. Se verificó el bloqueo tras ajustar [la configuración](../../vite.config.ts). Sin cambio de nivel.
+
+## 15/12/2026 · T-002.1 · Primera publicación
+
+La [fusión #1](https://github.com/Munios/buildhub/pull/1) actualizó `main` y activó el [workflow](../../.github/workflows/deploy.yml). El trabajo `build` generó y guardó `dist/` como artefacto. El trabajo `deploy` esperó a que terminara correctamente y publicó ese artefacto. Para comprobar qué versión se publicó, comparar el commit de la [ejecución](https://github.com/Munios/buildhub/actions/runs/49644629930) con el de la fusión. Ambos apuntan a `63d4434`.

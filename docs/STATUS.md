@@ -4,7 +4,8 @@
 
 ## Punto de control
 
-- Repositorio privado [Munios/buildhub](https://github.com/Munios/buildhub), [revisión en borrador #1](https://github.com/Munios/buildhub/pull/1). Base `main` en `ca25941`, planificación en `beb988c`. Consultar el commit de implementación con `git log -1 --oneline` desde la rama de trabajo. Aplicar [D-021](GITHUB.md) antes de enviar cambios. Sin fusión ni publicación.
+- Repositorio público [Munios/buildhub](https://github.com/Munios/buildhub), [revisión en borrador #1](https://github.com/Munios/buildhub/pull/1). Base `main` en `ca25941`, planificación en `beb988c` e implementación en `0bb3279`. Aplicar [D-021](GITHUB.md) antes de enviar cambios.
+- Pages ya usa GitHub Actions. Se revisó [deploy.yml](../.github/workflows/deploy.yml) en la rama de trabajo. Pasaron el análisis sintáctico YAML, la comprobación de los cuatro identificadores de acciones en GitHub y `npm.cmd run build` con las rutas de `/buildhub/`. Quedan pendientes la fusión autorizada, la ejecución en GitHub y la [verificación de la web](DEPLOYMENT.md).
 - Se autorizó y ejecutó T-002.1 con los [ocho paquetes directos](STACK.md#t-0021-primera-pantalla). Nuevo proyecto mínimo junto a los documentos, sin generador. La vista contiene el símbolo de capas, el título, el eslogan y el estado «En desarrollo». El tema sigue al sistema. El SVG es una primera adaptación de la referencia. Faltan validación de marca a tamaños pequeños, fuentes locales y ajustes.
 - [Instrucciones para arrancar y compilar](../README.md). [Aprendizaje y ejercicio](learning/KNOWLEDGE.md). El catálogo y la navegación no forman parte de T-002.1.
 

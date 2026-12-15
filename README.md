@@ -21,7 +21,7 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-El primer comando verifica los tipos y genera `dist/`. El segundo sirve esos archivos locales bajo `/buildhub/`. Comprobar el nombre, el eslogan y el símbolo al cargar y recargar la página. Para probar en la raíz, repetir ambos comandos añadiendo `-- --base=/` a cada uno. Ver [entorno y dependencias](docs/STACK.md) y [pruebas pendientes en Pages](docs/DEPLOYMENT.md). No hay despliegue público.
+El primer comando verifica los tipos y genera `dist/`. El segundo sirve esos archivos locales bajo `/buildhub/`. Comprobar el nombre, el eslogan y el símbolo al cargar y recargar la página. Para probar en la raíz, repetir ambos comandos añadiendo `-- --base=/` a cada uno. Ver [entorno y dependencias](docs/STACK.md) y [despliegue en Pages](docs/DEPLOYMENT.md).
 
 ## Documentación
 [Índice](docs/INDEX.md) · [Visión](docs/VISION.md) · [Requisitos](docs/REQUIREMENTS.md) · [Roadmap](docs/ROADMAP.md) · [Estado](docs/STATUS.md).

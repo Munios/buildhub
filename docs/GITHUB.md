@@ -38,4 +38,4 @@ git switch -c t-002-fundamentos
 
 Tras revisar, probar y guardar los cambios en commits, usar `git push -u origin t-002-fundamentos` y [abrir una revisión](https://cli.github.com/manual/gh_pr_create) con `gh pr create --draft --base main --head t-002-fundamentos`. Los siguientes envíos en esa rama se hacen con `git push`.
 
-El repositorio comienza en privado. [GitHub Pages con GitHub Free](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) requiere un repositorio público. Antes del cambio de visibilidad, revisar también el historial completo y obtener autorización. Ver [pruebas y publicación](DEPLOYMENT.md).
+El repositorio comenzó en privado y ahora es público. Todo envío a una rama pública hace visibles sus commits. Con el [flujo de Pages](DEPLOYMENT.md) en `main`, fusionar cambios en esa rama también activa el despliegue. Confirmar ambas acciones con el propietario.

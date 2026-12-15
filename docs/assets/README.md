@@ -1,0 +1,2 @@
+# Referencias visuales
+branding-exploration.png: lámina generada durante la conceptualización, seis marcas candidatas. BuildHub es la tarjeta superior derecha. buildhub-logo-reference.png: recorte de esa tarjeta, sin rediseño, incluye isotipo, wordmark y eslogan. Fuente: conversación de diseño del 15/12/2026. Aprobada como referencia de marca, no como arte vectorial final. No usar los otros nombres ni paletas como decisiones. Preparar versiones finales durante desarrollo y conservar esta fuente para comparar.

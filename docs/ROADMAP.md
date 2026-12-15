@@ -1,0 +1,61 @@
+# Roadmap aprobado — desarrollo incremental
+
+T-001 completada. T-002 y siguientes pendientes. Cada tarea requiere criterios de R asociados, evidencia de pruebas y actualización documental. No estimaciones temporales inventadas.
+
+## T-001 · Preparación del entorno (v0.1)
+
+Revisar Git, Node LTS compatible, npm, VS Code y entorno del usuario; consultar versiones/licencias oficiales; decidir nombre de repositorio y estrategia Git; proponer comandos de inicialización sin ejecutarlos hasta autorización. Criterio: entorno comprobado, comandos y versiones anotados; no perder archivos documentales. Sin dependencias previas.
+
+15/12/2026 · [Entorno revisado](STACK.md). Git local en `main`, exclusión del perfil y acceso al remoto privado `buildhub` verificados. [Política de ramas aprobada](GITHUB.md) en D-021. Ver [estado](STATUS.md). Aplica R-049 de forma transversal.
+
+## T-002 · v0.1 — Fundamentos
+
+Configurar entorno reproducible, Git, estructura mínima, tokens visuales, traducciones y pruebas base. Preservar la documentación (D-020) y probar el resultado estático bajo una subruta de GitHub Pages desde la primera compilación (D-019).
+
+Dependencia: T-001. Requisitos: R-038, R-044, R-045. Cierre: comprobar criterios y registrar evidencias; subdividir en tareas menores con IDs antes de ejecutar.
+
+## T-003 · v0.2 — Launcher funcional
+
+Catálogo, navegación, visor, demo de prueba autorizada y apertura externa.
+
+Dependencia: T-002. Requisitos: R-001, R-002, R-003, R-004, R-005, R-010, R-011, R-012, R-013, R-014, R-046, R-047, R-048. Cierre: comprobar criterios y registrar evidencias; subdividir en tareas menores con IDs antes de ejecutar.
+
+## T-004 · v0.3 — Portfolio
+
+Home completa, fichas, perfil, CV web/PDF y contacto.
+
+Dependencia: T-003. Requisitos: R-006, R-017, R-018, R-020, R-021, R-022, R-025, R-026, R-027, R-028, R-029, R-030, R-031. Cierre: comprobar criterios y registrar evidencias; subdividir en tareas menores con IDs antes de ejecutar.
+
+## T-005 · v0.4 — Laboratorio y DevLog
+
+Ideas, experimentos, documentación, versiones y estadísticas.
+
+Dependencia: T-004. Requisitos: R-023, R-024, R-032, R-033, R-034, R-035, R-036. Cierre: comprobar criterios y registrar evidencias; subdividir en tareas menores con IDs antes de ejecutar.
+
+## T-006 · v0.5 — Experiencia avanzada
+
+Pestañas, historial, búsqueda global, atajos y modo sin distracciones.
+
+Dependencia: T-005. Requisitos: R-008, R-009, R-015, R-016, R-042. Cierre: comprobar criterios y registrar evidencias; subdividir en tareas menores con IDs antes de ejecutar.
+
+## T-007 · v0.6 — Automatización
+
+Snapshots GitHub, enlaces rotos, despliegue y validación.
+
+Dependencia: T-006. Requisitos: R-039, R-040. Cierre: comprobar criterios y registrar evidencias; subdividir en tareas menores con IDs antes de ejecutar.
+
+## T-008 · v0.9 — Auditoría
+
+Verificar todos los R de v1.0, seguridad, accesibilidad, móviles y rendimiento.
+
+Dependencia: T-007. Requisitos: R-049. Cierre: comprobar criterios y registrar evidencias; subdividir en tareas menores con IDs antes de ejecutar.
+
+## T-009 · v1.0 — Publicación estable
+
+Autorización de publicación, [pruebas en la URL real de GitHub Pages](DEPLOYMENT.md), cierre de requisitos y documentación.
+
+Dependencia: T-008. Requisitos: Todos los requisitos de lanzamiento. Cierre: comprobar criterios y registrar evidencias; subdividir en tareas menores con IDs antes de ejecutar.
+
+## Backlog futuro
+
+R-007 Favoritos locales, R-019 Vídeos, R-037 PWA, R-041 Notificaciones, R-043 Importación/exportación. Panel local de gestión, backend opcional y escritorio son posibilidades, no compromisos.

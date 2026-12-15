@@ -1,0 +1,4 @@
+# Portfolio profesional
+Audiencia prioritaria: reclutadores y responsables técnicos. Acceso sin registro. Mostrar problema, solución, tecnologías reales, contribución personal, uso IA y cómo se verificó, demo y repo, decisiones, limitaciones, capturas, versiones y roadmap. Ideas y experimentos se etiquetan honestamente; no inventar proyectos terminados, competencias, estrellas o estadísticas.
+
+CV único modelo de datos, versión web y PDF generado desde mismos campos e idioma; comprobar texto seleccionable, paginación y enlaces. Datos pendientes: nombre profesional completo, experiencia, formación, competencias demostrables, correo, GitHub y otros enlaces. Solicitar únicamente al llegar a T-004; no publicar datos personales sin permiso. No atribuir al propietario código escrito manualmente si lo generó IA. No publicar autoevaluación privada. Contacto por email y enlaces, sin formulario.

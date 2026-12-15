@@ -1,6 +1,6 @@
 # Roadmap aprobado — desarrollo incremental
 
-T-001 completada. T-002 y siguientes pendientes. Cada tarea requiere criterios de R asociados, evidencia de pruebas y actualización documental. No estimaciones temporales inventadas.
+T-001 completada. T-002 en planificación. T-003 y siguientes pendientes. Cada tarea requiere criterios de R asociados, evidencia de pruebas y actualización documental. No estimaciones temporales inventadas.
 
 ## T-001 · Preparación del entorno (v0.1)
 
@@ -12,7 +12,18 @@ Revisar Git, Node LTS compatible, npm, VS Code y entorno del usuario; consultar 
 
 Configurar entorno reproducible, Git, estructura mínima, tokens visuales, traducciones y pruebas base. Preservar la documentación (D-020) y probar el resultado estático bajo una subruta de GitHub Pages desde la primera compilación (D-019).
 
-Dependencia: T-001. Requisitos: R-038, R-044, R-045. Cierre: comprobar criterios y registrar evidencias; subdividir en tareas menores con IDs antes de ejecutar.
+T-001 completada. El desglose siguiente es una propuesta para v0.1. Ninguna subtarea está implementada. Aplicar R-049 en todos los pasos y revisar los paquetes de cada incremento antes de incorporarlos.
+
+| ID | Entrega propuesta | Cómo verificarla |
+|---|---|---|
+| T-002.1 | [Primera pantalla ejecutable](STACK.md#t-0021-primera-pantalla) con BuildHub y el eslogan oficial. Configuración mínima, tipos estrictos y compilación estática. | Reproducir la instalación desde el lockfile. Servir dos compilaciones, en `/` y `/buildhub/`. Comprobar recarga y recursos locales sin errores. |
+| T-002.2 | ESLint, Prettier, Vitest y Testing Library para el código existente. | Comprobar formato y análisis estático. Probar el encabezado por su rol y nombre. Verificar que la prueba detecta un fallo deliberado y vuelve a pasar al corregirlo. |
+| T-002.3 | Vista de ajustes con navegación por hash, estilos, fuentes locales e iconos. Temas claro, oscuro y sistema, densidad y acento (R-044). | Abrir y recargar `/buildhub/#/ajustes`, probar historial y ruta desconocida. Revisar teclado, foco, contraste y cambios de tema del sistema. Conservar el violeta de marca. |
+| T-002.4 | Selector ES/EN con recursos separados de los componentes (R-045). | Comprobar el cambio de textos y de `lang`, una clave ausente y un idioma no admitido. Propuesta de idioma de respaldo según [LOCALIZATION](LOCALIZATION.md). |
+| T-002.5 | Preferencias validadas con almacenamiento local y restauración (R-038). | Recargar y comprobar tema, idioma, densidad y acento. Probar datos corruptos, almacenamiento bloqueado y restablecimiento sin alterar datos ajenos. |
+| T-002.6 | Verificación conjunta de v0.1 y guía reproducible. | Ejecutar las comprobaciones anteriores en instalación limpia. Revisar móvil, escritorio y contenido de `dist/`. Registrar resultados y límites según [DEPLOYMENT](DEPLOYMENT.md). |
+
+El primer paso comprueba el recorrido desde los archivos fuente hasta la página estática. El catálogo, el visor y la Home Bento corresponden a T-003. La publicación real requiere autorización aparte.
 
 ## T-003 · v0.2 — Launcher funcional
 

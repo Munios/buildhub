@@ -1,5 +1,5 @@
 # Stack aprobado
-El entorno local se revisó en T-001. Aún no hay paquetes instalados en BuildHub. Antes de incorporar cada dependencia, comprobar versiones, compatibilidad, licencias y coste. Registrar lo elegido en `package.json` y la resolución exacta en `package-lock.json`.
+Entorno revisado en T-002.1. Antes de incorporar cada dependencia, comprobar versiones, compatibilidad, licencias y coste. Registrar lo elegido en `package.json` y la resolución exacta en `package-lock.json`.
 
 ## Plan por fases
 
@@ -23,23 +23,32 @@ El entorno local se revisó en T-001. Aún no hay paquetes instalados en BuildHu
 
 Referencias para verificar: https://react.dev/ ; https://vite.dev/ ; https://www.typescriptlang.org/ ; https://tailwindcss.com/ ; https://ui.shadcn.com/ ; https://reactrouter.com/ ; https://docs.github.com/ ; https://react-pdf.org/ . Consultar licencias de cada paquete y fuentes antes de redistribuir. No Laravel, Express, NestJS, Docker, Redis, MySQL, PostgreSQL, Supabase, GSAP ni gestor global de estado por defecto. Aplicaciones independientes libres de utilizar otras tecnologías.
 
-## T-001 · Entorno comprobado el 15/12/2026
+## Entorno comprobado el 15/12/2026
 
-Windows 11 25H2 x64 (compilación 26200), Windows PowerShell 5.1.26100.10248. Las versiones son una observación de este equipo. Las recomendaciones de actualización requieren autorización y pueden afectar a otros proyectos.
+Windows 11 25H2 x64 (compilación 26200), Windows PowerShell 5.1.26100.10248. En T-001 se observaron Git 2.55.0.windows.3, Node 24.19.0 y npm 11.17.0. Al iniciar T-002 se encontraron las versiones siguientes, sin instalar ni actualizar herramientas durante la planificación.
 
 | Herramienta local | Evidencia y licencia | Evaluación |
 |---|---|---|
-| Git for Windows 2.55.0.windows.3 | `git --version` · [Git GPL-2.0](https://git-scm.com/about) | Admite [elegir la rama inicial](https://git-scm.com/docs/git-init). Hay [correcciones de seguridad posteriores](https://github.com/git-for-windows/build-extra/blob/main/ReleaseNotes.md). Se recomienda revisar [2.56.1.windows.2](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2) o la versión mantenida al actualizar. |
-| Node.js 24.19.0 x64 | `node.exe -p "process.version + ' ' + process.platform + ' ' + process.arch"` · [MIT y avisos de terceros](https://github.com/nodejs/node/blob/v24.19.0/LICENSE) | [Rama 24 LTS](https://nodejs.org/en/about/previous-releases). Cumple los mínimos de npm y Vite. Se recomienda aplicar el [parche de seguridad 24.24.0](https://nodejs.org/en/blog/release/v24.24.0) o posterior de la misma rama antes de instalar paquetes. |
-| npm 11.17.0 | `npm --version` y `npm.cmd --version` · [Artistic-2.0 y requisitos](https://github.com/npm/cli/blob/v11.17.0/package.json) | Declara Node `^20.17.0 || >=22.9.0`. Volver a comprobar npm si se actualiza Node. |
+| Git for Windows 2.56.1.windows.2 | `git --version` · [Git GPL-2.0](https://git-scm.com/about) | Coincide con la [versión revisada en T-001](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2). |
+| Node.js 26.15.0 x64 | `node.exe -p "process.version + ' ' + process.release.lts + ' ' + process.platform + ' ' + process.arch"` · [MIT y avisos de terceros](https://github.com/nodejs/node/blob/v26.15.0/LICENSE) | [Lithium LTS](https://nodejs.org/en/blog/release/v26.15.0). Cumple los requisitos declarados de npm y Vite. |
+| npm 11.21.3 | `npm.cmd --version` · [Artistic-2.0 y requisitos](https://github.com/npm/cli/blob/v11.21.3/package.json) | Declara Node `^20.17.0 || >=22.9.0`. |
 | VS Code 1.151.0 x64 | `code.cmd --version` y versión de `Code.exe` · [versión](https://code.visualstudio.com/updates/v1_151) y [licencia de Microsoft](https://code.visualstudio.com/license) | Versión confirmada pese a un aviso de Crashpad. Interfaz y extensiones sin probar. |
 
-### Candidatos para T-002
+## T-002.1 Primera pantalla
 
-Consulta del 15/12/2026, sin fijar versiones ni probar la instalación. Las licencias de las herramientas son independientes de la licencia pendiente del proyecto.
+Las ocho versiones aprobadas se instalaron y verificaron el 15/12/2026. La licencia de BuildHub sigue pendiente.
 
-- [React](https://registry.npmjs.org/react/19.3.1) y [React DOM](https://github.com/react/react/blob/v19.3.1/packages/react-dom/package.json) 19.3.1 (MIT) para componentes y su representación en el navegador.
-- [TypeScript](https://registry.npmjs.org/typescript/7.0.2) 7.0.2 (Apache-2.0) para comprobar tipos. Prever una comprobación explícita de tipos además del empaquetado.
-- [Vite](https://registry.npmjs.org/vite/8.4.4) 8.4.4 y [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/package.json) 6.3.1 (MIT) para desarrollo y compilación estática. Ambos admiten Node `^20.19.0 || >=22.12.0`. El complemento admite Vite 8.
+| Uso | Paquetes instalados | Licencia | Motivo |
+|---|---|---|---|
+| Navegador | [react](https://registry.npmjs.org/react/19.3.1) y [react-dom](https://registry.npmjs.org/react-dom/19.3.1) 19.3.1 | MIT | Definir la pantalla y montarla en el HTML. |
+| Desarrollo | [typescript 7.0.2](https://registry.npmjs.org/typescript/7.0.2) | Apache-2.0 | Comprobar tipos antes de generar la web. [Vite transforma TypeScript](https://vite.dev/guide/features.html#typescript) sin verificar los tipos. |
+| Desarrollo | [vite 8.4.4](https://registry.npmjs.org/vite/8.4.4) y [@vitejs/plugin-react 6.3.1](https://registry.npmjs.org/@vitejs%2Fplugin-react/6.3.1) | MIT | Servir en local, actualizar componentes durante la edición y generar archivos estáticos. Admiten Node `^20.19.0 || >=22.12.0`. |
+| Desarrollo | [@types/react 19.3.3](https://registry.npmjs.org/@types%2Freact/19.3.3), [@types/react-dom 19.3.0](https://registry.npmjs.org/@types%2Freact-dom/19.3.0) y [@types/node 26.6.12](https://registry.npmjs.org/@types%2Fnode/26.6.12) | MIT | Tipar la interfaz y, por separado, la configuración de Vite ejecutada en Node. |
 
-La [plantilla oficial React con TypeScript](https://github.com/vitejs/vite/blob/main/packages/create-vite/template-react-ts/package.json) consultada usa Oxlint. En T-002 se preparará un manifiesto mínimo revisado para preservar la documentación (D-020) y respetar el plan de ESLint y Prettier. Revisar entonces tipos, herramientas de prueba, análisis estático y demás paquetes necesarios según D-014. No se ha comprobado el árbol completo de dependencias.
+### Configuración verificada
+
+Se crearon el manifiesto privado y los archivos mínimos sin generar una plantilla sobre la documentación. La [plantilla de referencia](https://github.com/vitejs/vite/blob/main/packages/create-vite/template-react-ts/package.json) incorpora Oxlint. Se conserva la elección de ESLint y Prettier para T-002.2.
+
+- [package.json](../package.json) fija las versiones directas. [package-lock.json](../package-lock.json) se generó con `npm.cmd install --package-lock-only --ignore-scripts --fetch-retries=0 --no-fund`. Sus 72 entradas de paquetes incluyen variantes opcionales de plataforma. Todas indicaban el registro oficial y un valor de integridad SHA-512. Las licencias declaradas incluyen MIT, Apache-2.0, MPL-2.0, ISC y BSD-3-Clause. El único script de instalación indicado corresponde a `fsevents`, opcional de macOS.
+- [tsconfig.json](../tsconfig.json) y [tsconfig.node.json](../tsconfig.node.json) separan los tipos del navegador y los de Node. El script `build` ejecuta `typecheck` antes de compilar. [vite.config.ts](../vite.config.ts) usa `/` en desarrollo y `/buildhub/` para compilación y previsualización por defecto.
+- [README](../README.md) contiene los comandos reproducibles. Ver [evidencias locales](STATUS.md) y [prueba pendiente en GitHub Pages](DEPLOYMENT.md).

@@ -1,17 +1,21 @@
 # Estado actual
 
-15/12/2026 · Base documental 1.0.0 · [T-001](ROADMAP.md) completada. T-002 pendiente de planificación. El software y los requisitos de producto están pendientes de implementación.
+15/12/2026 · Base documental 1.0.0 · T-002.1 implementada y verificada en local en la rama `t-002-fundamentos`. [T-002.2](ROADMAP.md) pendiente de análisis y autorización. La v0.1 continúa en desarrollo.
 
-## Punto de control de T-001
+## Punto de control
 
-- [Entorno revisado](STACK.md) en Windows. GitHub CLI 2.106.1 y Git Credential Manager 3.1.0 disponibles. La versión instalada de Node satisface los requisitos declarados de Vite. Revisar por separado las actualizaciones recomendadas de Git y Node antes de instalar paquetes.
-- [Munios/buildhub](https://github.com/Munios/buildhub) se creó privado y sin GitHub Pages. Se verificaron la cuenta y el destino con `gh api user`, `gh repo view Munios/buildhub` y `git remote get-url --push origin`. El remoto estaba vacío antes del primer envío.
-- Rama inicial `main`. El primer commit documental y su envío están autorizados. [D-021](GITHUB.md) regula el trabajo posterior por ramas. La protección documental y el funcionamiento completo en GitHub Pages siguen siendo obligatorios según [D-019 y D-020](DECISIONS.md).
-- `git check-ignore -v -- docs/learning/PROFILE.local.md debug.log` permite comprobar las dos exclusiones locales. El registro de diagnóstico de VS Code permanece en el equipo. Las dos referencias PNG forman parte de la documentación. Evitar exponer el correo personal en la identidad de Git.
-- Sin manifiesto, dependencias, aplicación ni pruebas de software. Compilación, pruebas y [compatibilidad con Pages](DEPLOYMENT.md) pendientes.
+- Repositorio público [Munios/buildhub](https://github.com/Munios/buildhub), [revisión en borrador #1](https://github.com/Munios/buildhub/pull/1). Base `main` en `ca25941`, planificación en `beb988c` e implementación en `0bb3279`. Aplicar [D-021](GITHUB.md) antes de enviar cambios.
+- Pages ya usa GitHub Actions. Se revisó [deploy.yml](../.github/workflows/deploy.yml) en la rama de trabajo. Pasaron el análisis sintáctico YAML, la comprobación de los cuatro identificadores de acciones en GitHub y `npm.cmd run build` con las rutas de `/buildhub/`. Quedan pendientes la fusión autorizada, la ejecución en GitHub y la [verificación de la web](DEPLOYMENT.md).
+- Se autorizó y ejecutó T-002.1 con los [ocho paquetes directos](STACK.md#t-0021-primera-pantalla). Nuevo proyecto mínimo junto a los documentos, sin generador. La vista contiene el símbolo de capas, el título, el eslogan y el estado «En desarrollo». El tema sigue al sistema. El SVG es una primera adaptación de la referencia. Faltan validación de marca a tamaños pequeños, fuentes locales y ajustes.
+- [Instrucciones para arrancar y compilar](../README.md). [Aprendizaje y ejercicio](learning/KNOWLEDGE.md). El catálogo y la navegación no forman parte de T-002.1.
+
+## Evidencias de T-002.1
+
+1. Windows 11 x64, Node 26.15.0 LTS y npm 11.21.3. Se revisó el lockfile antes de instalar. `npm.cmd ci --ignore-scripts --no-fund` instaló 27 paquetes y npm informó de 0 vulnerabilidades conocidas. `npm.cmd ls --depth=0` confirmó los ocho paquetes. Con `npm.cmd ci --offline --ignore-scripts --no-audit --no-fund` en una copia limpia con caché local, el lockfile no cambió y la compilación reprodujo los cuatro SHA-256 de `dist/`.
+2. Pasaron `npm.cmd run typecheck`, `npm.cmd run build -- --base=/`, `npm.cmd run build -- --base=/buildhub/` y `npm.cmd run build`. La compilación predeterminada coincide con la de subruta. Solo se generaron HTML, CSS, JS y el símbolo SVG.
+3. En Chrome 158 sin interfaz, con perfil temporal y caché desactivada, se probaron el servidor de desarrollo y la previsualización de Vite en ambas bases. Se revisaron carga, recarga, encabezado, eslogan, imagen, recursos locales, consola y desbordamiento en 1440 × 900 y 320 × 568 oscuros, 390 × 844 y 844 × 390 claros. El estado se recortaba en horizontal. Tras ajustar los tamaños y márgenes, las pruebas pasaron sin errores de red ni de consola. Son tamaños emulados, no pruebas en dispositivos físicos.
+4. `git check-ignore -v docs/learning/PROFILE.local.md debug.log node_modules/react/package.json dist/index.html` confirmó las exclusiones. Se corrigió el acceso local al perfil y al registro. Las peticiones directas a ambos devolvieron 403 y la raíz devolvió 200. Ver [SECURITY](SECURITY.md).
 
 ## Cómo retomar
 
-1. Comprobar `git status --short --branch`, `git log -5 --oneline` y las diferencias locales según [CONTINUITY](system/CONTINUITY.md). Identificar el commit documental inicial mediante `git rev-list --max-parents=0 main`. Para confirmar la sincronización de `main`, comparar `git rev-parse main` con el identificador de `git ls-remote origin refs/heads/main`. No repetir la creación del remoto.
-2. Desglosar T-002 en subtareas con identificadores antes de implementar. Presentar los paquetes mínimos, versiones, licencias y comandos para aprobación. Conservar los archivos existentes y probar la compilación bajo una subruta desde el primer incremento.
-3. Mantener el repositorio privado hasta que el propietario autorice cambiar su visibilidad. Quedan pendientes para sus respectivas fases la licencia del código, los datos profesionales y enlaces públicos, las primeras demos, el arte vectorial final y la comprobación de marca.
+Comprobar `git status --short --branch`, historial y diferencias según [CONTINUITY](system/CONTINUITY.md) y consultar `gh pr view 1`. Proponer las dependencias de T-002.2 para análisis estático, formato y pruebas de componente. Su instalación requiere autorización. Todavía no hay suite de pruebas, auditoría de accesibilidad ni [prueba real en GitHub Pages](DEPLOYMENT.md). R-038, R-044, R-045 y el cierre de R-049 siguen pendientes.

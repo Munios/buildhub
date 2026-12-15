@@ -2,10 +2,26 @@
 **Imagine. Build. Explore.**
 Portfolio interactivo, launcher de aplicaciones y laboratorio personal de desarrollo. Público, sin cuenta, dirigido principalmente a empresas tecnológicas. Aplicaciones independientes y coste obligatorio de infraestructura 0 €.
 
-La especificación inicial está aprobada. Todavía no hay software ejecutable. BuildHub usará React, TypeScript y Vite y deberá funcionar íntegramente en GitHub Pages.
+La primera pantalla ejecutable muestra la identidad de BuildHub y se adapta al tema del sistema. El catálogo, el visor y los ajustes siguen pendientes. El proyecto usa React, TypeScript y Vite y deberá funcionar íntegramente en GitHub Pages.
 
 ## Inicio
-Abrir la carpeta BuildHub en VS Code y leer [START_HERE.md](START_HERE.md). El [entorno de desarrollo](docs/STACK.md) y la [política Git](docs/GITHUB.md) están documentados. Todavía no existen comandos de instalación propios del proyecto ni URL real de despliegue. Los datos del CV, contacto y repositorios se añadirán con autorización del propietario.
+Leer [START_HERE.md](START_HERE.md) y la [política Git](docs/GITHUB.md). Se ha probado con Node.js 26.15.0 LTS y npm 11.21.3 en Windows. Desde la raíz de una copia limpia, ejecutar en PowerShell lo siguiente.
+
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run dev
+```
+
+Abrir la URL local que indique Vite. Para volver a iniciar el servidor en el mismo entorno basta con `npm.cmd run dev`. Detenerlo con Ctrl+C. En sistemas sin PowerShell se puede usar `npm` en lugar de `npm.cmd`.
+
+## Comprobar la compilación
+
+```powershell
+npm.cmd run build
+npm.cmd run preview
+```
+
+El primer comando verifica los tipos y genera `dist/`. El segundo sirve esos archivos locales bajo `/buildhub/`. Comprobar el nombre, el eslogan y el símbolo al cargar y recargar la página. Para probar en la raíz, repetir ambos comandos añadiendo `-- --base=/` a cada uno. Ver [entorno y dependencias](docs/STACK.md) y [despliegue en Pages](docs/DEPLOYMENT.md).
 
 ## Documentación
 [Índice](docs/INDEX.md) · [Visión](docs/VISION.md) · [Requisitos](docs/REQUIREMENTS.md) · [Roadmap](docs/ROADMAP.md) · [Estado](docs/STATUS.md).

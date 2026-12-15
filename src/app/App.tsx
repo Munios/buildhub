@@ -9,8 +9,12 @@ export function App() {
           height="160"
           alt=""
         />
-        <h1>Build<span>Hub</span></h1>
-        <p className="tagline" lang="en">Imagine. Build. Explore.</p>
+        <h1>
+          Build<span>Hub</span>
+        </h1>
+        <p className="tagline" lang="en">
+          Imagine. Build. Explore.
+        </p>
       </div>
       <p className="status">En desarrollo</p>
     </main>

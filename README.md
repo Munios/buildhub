@@ -14,6 +14,19 @@ npm.cmd run dev
 
 Abrir la URL local que indique Vite. Para volver a iniciar el servidor en el mismo entorno basta con `npm.cmd run dev`. Detenerlo con Ctrl+C. En sistemas sin PowerShell se puede usar `npm` en lugar de `npm.cmd`.
 
+## Revisar cambios antes de enviar
+
+Ejecutar `npm.cmd run check` para reproducir los controles de GitHub Actions. El proceso se detiene al primer fallo. Se puede aislar cada paso con estos comandos.
+
+| Comando | Comprobación |
+|---|---|
+| `npm.cmd run lint` | ESLint revisa JavaScript, TypeScript y TSX sin admitir advertencias. |
+| `npm.cmd run format:check` | Prettier comprueba el formato sin editar archivos. |
+| `npm.cmd test` | Vitest ejecuta la [prueba del encabezado](src/app/App.test.tsx) en un DOM simulado. |
+| `npm.cmd run build` | TypeScript comprueba los tipos y Vite genera la web. |
+
+Una solicitud de revisión hacia `main` ejecuta estos controles sin publicar. Una vez integrado el flujo, un envío a `main` que supere los controles activa la publicación.
+
 ## Comprobar la compilación
 
 ```powershell

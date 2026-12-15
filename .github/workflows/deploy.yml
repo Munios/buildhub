@@ -4,13 +4,16 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -20,6 +23,8 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Preparar Node.js
         uses: actions/setup-node@v7
@@ -30,15 +35,17 @@ jobs:
       - name: Instalar dependencias
         run: npm ci --ignore-scripts
 
-      - name: Compilar BuildHub
-        run: npm run build
+      - name: Verificar formato, código, pruebas, tipos y compilación
+        run: npm run check
 
       - name: Guardar archivos compilados
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
 

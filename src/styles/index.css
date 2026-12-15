@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
   background: #111318;
   color: #f4f4f6;
   --accent: #a78bfa;
@@ -18,7 +18,9 @@
   }
 }
 
-body, h1, p {
+body,
+h1,
+p {
   margin: 0;
 }
 
@@ -41,7 +43,7 @@ main {
 
 /* La trama se centra en el símbolo aunque cambien el ancho y la altura del texto. */
 .brand::before {
-  content: "";
+  content: '';
   position: absolute;
   z-index: -1;
   top: calc(var(--mark) / 2);
@@ -51,7 +53,7 @@ main {
   height: max(120svh, 42rem);
   background:
     radial-gradient(ellipse 29rem 22rem, var(--halo), transparent),
-    url("./grid.svg") center / clamp(42rem, 110vw, 105rem) auto no-repeat;
+    url('./grid.svg') center / clamp(42rem, 110vw, 105rem) auto no-repeat;
 }
 
 .brand-mark {
@@ -87,13 +89,16 @@ h1 span {
   align-items: center;
   gap: 0.8rem;
   color: var(--secondary);
-  font: 600 0.75rem/1.5 "JetBrains Mono", Consolas, monospace;
+  font:
+    600 0.75rem/1.5 'JetBrains Mono',
+    Consolas,
+    monospace;
   text-transform: uppercase;
   letter-spacing: 0.15em;
 }
 
 .status::before {
-  content: "";
+  content: '';
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;

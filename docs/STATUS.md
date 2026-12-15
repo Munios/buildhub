@@ -1,11 +1,18 @@
 # Estado actual
 
-15/12/2026 · Base documental 1.0.0 · T-002.1 implementada y verificada en local en la rama `t-002-fundamentos`. [T-002.2](ROADMAP.md) pendiente de análisis y autorización. La v0.1 continúa en desarrollo.
+15/12/2026 · Base documental 1.0.0 · [T-002.2](ROADMAP.md) implementada en `t-002-2-calidad`, creada desde `main` en `63d4434`. La v0.1 continúa en desarrollo.
 
-## Punto de control
+## Punto de control de T-002.2
 
-- Repositorio público [Munios/buildhub](https://github.com/Munios/buildhub), [revisión en borrador #1](https://github.com/Munios/buildhub/pull/1). Base `main` en `ca25941`, planificación en `beb988c` e implementación en `0bb3279`. Aplicar [D-021](GITHUB.md) antes de enviar cambios.
-- Pages ya usa GitHub Actions. Se revisó [deploy.yml](../.github/workflows/deploy.yml) en la rama de trabajo. Pasaron el análisis sintáctico YAML, la comprobación de los cuatro identificadores de acciones en GitHub y `npm.cmd run build` con las rutas de `/buildhub/`. Quedan pendientes la fusión autorizada, la ejecución en GitHub y la [verificación de la web](DEPLOYMENT.md).
+La [PR #1](https://github.com/Munios/buildhub/pull/1) ya está fusionada. Las evidencias de la [publicación de T-002.1](https://github.com/Munios/buildhub/actions/runs/49644629930) están en la [PR #2](https://github.com/Munios/buildhub/pull/2), todavía abierta. Coordinar ambos cambios de documentación antes de fusionar.
+
+- D-022 aprobada. Se ajustó TypeScript y se instalaron las [herramientas de desarrollo](STACK.md#t-0022-calidad-y-pruebas). En Windows, Vite bloqueó el binario de Rolldown. Tras detener el servidor, `npm.cmd ci --ignore-scripts --no-fund` instaló 180 paquetes y npm informó de 0 vulnerabilidades conocidas. Una resolución en carpeta limpia reprodujo el lockfile. Se reinició el servidor local.
+- `npm.cmd run check` pasó con Node 26.15.0 y npm 11.21.3. Incluye ESLint, Prettier, Vitest, tipos y compilación. Se verificó el fallo deliberado de [la prueba del título](../src/app/App.test.tsx) al cambiar el encabezado a párrafo. Se restauró el componente y `npm.cmd test` volvió a pasar.
+- El [workflow](../.github/workflows/deploy.yml) comprueba las solicitudes hacia `main` sin publicar. Consultar el resultado correspondiente a la última revisión con `gh pr checks t-002-2-calidad`. La rama de producción conserva el flujo anterior hasta la fusión autorizada.
+
+## Evidencias previas
+
+- El repositorio público [Munios/buildhub](https://github.com/Munios/buildhub) publica la [primera pantalla](https://munios.github.io/buildhub/) con [deploy.yml](../.github/workflows/deploy.yml). Aplicar [D-021](GITHUB.md) antes de enviar cambios.
 - Se autorizó y ejecutó T-002.1 con los [ocho paquetes directos](STACK.md#t-0021-primera-pantalla). Nuevo proyecto mínimo junto a los documentos, sin generador. La vista contiene el símbolo de capas, el título, el eslogan y el estado «En desarrollo». El tema sigue al sistema. El SVG es una primera adaptación de la referencia. Faltan validación de marca a tamaños pequeños, fuentes locales y ajustes.
 - [Instrucciones para arrancar y compilar](../README.md). [Aprendizaje y ejercicio](learning/KNOWLEDGE.md). El catálogo y la navegación no forman parte de T-002.1.
 
@@ -18,4 +25,4 @@
 
 ## Cómo retomar
 
-Comprobar `git status --short --branch`, historial y diferencias según [CONTINUITY](system/CONTINUITY.md) y consultar `gh pr view 1`. Proponer las dependencias de T-002.2 para análisis estático, formato y pruebas de componente. Su instalación requiere autorización. Todavía no hay suite de pruebas, auditoría de accesibilidad ni [prueba real en GitHub Pages](DEPLOYMENT.md). R-038, R-044, R-045 y el cierre de R-049 siguen pendientes.
+Comprobar el estado de Git según [CONTINUITY](system/CONTINUITY.md). Revisar las solicitudes abiertas antes de fusionar y publicar con autorización. El siguiente paso es planificar T-002.3, diseño y personalización. R-038, R-044, R-045 y la [verificación completa de R-049](DEPLOYMENT.md) siguen pendientes.

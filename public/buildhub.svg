@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="top" x1="106" y1="8" x2="59" y2="94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6c3add"/>
+      <stop offset=".52" stop-color="#9255ed"/>
+      <stop offset="1" stop-color="#c88bff"/>
+    </linearGradient>
+    <linearGradient id="middle">
+      <stop stop-color="#8845eb"/>
+      <stop offset=".5" stop-color="#592eb5"/>
+      <stop offset="1" stop-color="#7566f5"/>
+    </linearGradient>
+    <linearGradient id="bottom" x2="0" y2="1">
+      <stop stop-color="#9550e8"/>
+      <stop offset="1" stop-color="#ce97ff"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".6" y2="1">
+      <stop stop-color="#f6eaff" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="#c2afff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#ecdfff" stop-opacity=".65"/>
+    </linearGradient>
+    <path id="layer" d="M17 70 72 101Q80 106 88 101L143 70 153 76Q162 81 153 87L88 124Q80 129 72 124L7 87Q-2 81 7 76Z"/>
+  </defs>
+  <g stroke="url(#rim)" stroke-width="1.25" stroke-linejoin="round">
+    <use href="#layer" y="32" fill="url(#bottom)"/>
+    <use href="#layer" fill="url(#middle)"/>
+    <path d="M72 4Q80 -0.5 88 4L153 41Q162 47 153 53L88 90Q80 95 72 90L7 53Q-2 47 7 41Z" fill="url(#top)"/>
+  </g>
+</svg>

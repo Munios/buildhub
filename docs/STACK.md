@@ -1,5 +1,5 @@
 # Stack aprobado
-Entorno revisado al planificar T-002. Aún no hay paquetes instalados en BuildHub. Antes de incorporar cada dependencia, comprobar versiones, compatibilidad, licencias y coste. Registrar lo elegido en `package.json` y la resolución exacta en `package-lock.json`.
+Entorno revisado en T-002.1. Antes de incorporar cada dependencia, comprobar versiones, compatibilidad, licencias y coste. Registrar lo elegido en `package.json` y la resolución exacta en `package-lock.json`.
 
 ## Plan por fases
 
@@ -36,37 +36,19 @@ Windows 11 25H2 x64 (compilación 26200), Windows PowerShell 5.1.26100.10248. En
 
 ## T-002.1 Primera pantalla
 
-Propuesta pendiente de aprobación. Se consultaron las ocho versiones exactas en el registro oficial de npm el 15/12/2026. No se detectaron conflictos entre los requisitos directos obligatorios declarados. Quedan por verificar las dependencias transitivas, los scripts de instalación y la compilación real. La licencia de BuildHub sigue pendiente.
+Las ocho versiones aprobadas se instalaron y verificaron el 15/12/2026. La licencia de BuildHub sigue pendiente.
 
-| Uso | Paquetes propuestos | Licencia | Motivo |
+| Uso | Paquetes instalados | Licencia | Motivo |
 |---|---|---|---|
 | Navegador | [react](https://registry.npmjs.org/react/19.3.1) y [react-dom](https://registry.npmjs.org/react-dom/19.3.1) 19.3.1 | MIT | Definir la pantalla y montarla en el HTML. |
 | Desarrollo | [typescript 7.0.2](https://registry.npmjs.org/typescript/7.0.2) | Apache-2.0 | Comprobar tipos antes de generar la web. [Vite transforma TypeScript](https://vite.dev/guide/features.html#typescript) sin verificar los tipos. |
 | Desarrollo | [vite 8.4.4](https://registry.npmjs.org/vite/8.4.4) y [@vitejs/plugin-react 6.3.1](https://registry.npmjs.org/@vitejs%2Fplugin-react/6.3.1) | MIT | Servir en local, actualizar componentes durante la edición y generar archivos estáticos. Admiten Node `^20.19.0 || >=22.12.0`. |
 | Desarrollo | [@types/react 19.3.3](https://registry.npmjs.org/@types%2Freact/19.3.3), [@types/react-dom 19.3.0](https://registry.npmjs.org/@types%2Freact-dom/19.3.0) y [@types/node 26.6.12](https://registry.npmjs.org/@types%2Fnode/26.6.12) | MIT | Tipar la interfaz y, por separado, la configuración de Vite ejecutada en Node. |
 
-### Archivos y comprobaciones propuestas
+### Configuración verificada
 
-Crear únicamente los archivos necesarios junto a la documentación existente (D-020). La [plantilla de referencia](https://github.com/vitejs/vite/blob/main/packages/create-vite/template-react-ts/package.json) incorpora Oxlint. Se conservará la elección de ESLint y Prettier para T-002.2.
+Se crearon el manifiesto privado y los archivos mínimos sin generar una plantilla sobre la documentación. La [plantilla de referencia](https://github.com/vitejs/vite/blob/main/packages/create-vite/template-react-ts/package.json) incorpora Oxlint. Se conserva la elección de ESLint y Prettier para T-002.2.
 
-- `package.json` privado con versiones exactas y scripts, `package-lock.json` generado por npm, `vite.config.ts` y configuración estricta de TypeScript con ámbitos separados para navegador y Node.
-- `index.html` carga `src/main.tsx`, que monta `src/app/App.tsx`. La vista usa una hoja de estilos local. Vite genera `dist/`, excluido de Git. No crear carpetas vacías ni un servidor de producción.
-
-Comandos previstos para PowerShell una vez aprobado y creado el manifiesto. Aún no se han ejecutado. Revisar el lockfile entre la resolución y la instalación. En una copia limpia, [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/) debe reproducir el árbol sin modificar el lockfile.
-
-```powershell
-npm.cmd install --package-lock-only --ignore-scripts
-npm.cmd ci
-npm.cmd run typecheck
-npm.cmd run build -- --base=/
-npm.cmd run preview -- --base=/
-```
-
-El script `typecheck` debe ejecutar el comprobador de TypeScript. El script `build` debe comprobar tipos antes de invocar Vite. Revisar la primera vista, detener la previsualización y repetir bajo la subruta prevista para el repositorio.
-
-```powershell
-npm.cmd run build -- --base=/buildhub/
-npm.cmd run preview -- --base=/buildhub/
-```
-
-Comprobar el encabezado, el eslogan y la recarga en ambas bases. Revisar consola y solicitudes de CSS y JavaScript en el navegador. Confirmar que `dist/` solo contiene recursos públicos previstos. La previsualización local deja pendiente la [prueba real en Pages](DEPLOYMENT.md).
+- [package.json](../package.json) fija las versiones directas. [package-lock.json](../package-lock.json) se generó con `npm.cmd install --package-lock-only --ignore-scripts --fetch-retries=0 --no-fund`. Sus 72 entradas de paquetes incluyen variantes opcionales de plataforma. Todas indicaban el registro oficial y un valor de integridad SHA-512. Las licencias declaradas incluyen MIT, Apache-2.0, MPL-2.0, ISC y BSD-3-Clause. El único script de instalación indicado corresponde a `fsevents`, opcional de macOS.
+- [tsconfig.json](../tsconfig.json) y [tsconfig.node.json](../tsconfig.node.json) separan los tipos del navegador y los de Node. El script `build` ejecuta `typecheck` antes de compilar. [vite.config.ts](../vite.config.ts) usa `/` en desarrollo y `/buildhub/` para compilación y previsualización por defecto.
+- [README](../README.md) contiene los comandos reproducibles. Ver [evidencias locales](STATUS.md) y [prueba pendiente en GitHub Pages](DEPLOYMENT.md).

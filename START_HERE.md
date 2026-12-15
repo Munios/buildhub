@@ -1,5 +1,5 @@
 # BuildHub — empezar aquí
-Estado documental 1.0.0 · 15/12/2026 · conceptualización aprobada; implementación no iniciada.
+Base documental 1.0.0 · 15/12/2026 · Desarrollo en curso. Consultar el punto de control de docs/STATUS.md y los comandos de README.md.
 1. Leer AGENTS.md, docs/STATUS.md, docs/ROADMAP.md y docs/INDEX.md.
 2. Consultar VISION, REQUIREMENTS, DECISIONS y los módulos relacionados con la tarea. Leer perfil local si existe.
 3. Inspeccionar archivos reales y Git (si existe). No asumir que hay código, dependencias o repositorio remoto.

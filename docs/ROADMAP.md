@@ -1,6 +1,6 @@
 # Roadmap aprobado — desarrollo incremental
 
-T-001 completada. T-002 en planificación. T-003 y siguientes pendientes. Cada tarea requiere criterios de R asociados, evidencia de pruebas y actualización documental. No estimaciones temporales inventadas.
+T-001 completada. T-002 en desarrollo. T-003 y siguientes pendientes. Cada tarea requiere criterios de R asociados, evidencia de pruebas y actualización documental. No estimaciones temporales inventadas.
 
 ## T-001 · Preparación del entorno (v0.1)
 
@@ -12,9 +12,9 @@ Revisar Git, Node LTS compatible, npm, VS Code y entorno del usuario; consultar 
 
 Configurar entorno reproducible, Git, estructura mínima, tokens visuales, traducciones y pruebas base. Preservar la documentación (D-020) y probar el resultado estático bajo una subruta de GitHub Pages desde la primera compilación (D-019).
 
-T-001 completada. El desglose siguiente es una propuesta para v0.1. Ninguna subtarea está implementada. Aplicar R-049 en todos los pasos y revisar los paquetes de cada incremento antes de incorporarlos.
+T-002.1 completada y [verificada en local](STATUS.md) el 15/12/2026. T-002.2 a T-002.6 pendientes. Aplicar R-049 en todos los pasos y revisar los paquetes de cada incremento antes de incorporarlos.
 
-| ID | Entrega propuesta | Cómo verificarla |
+| ID | Entrega | Cómo verificarla |
 |---|---|---|
 | T-002.1 | [Primera pantalla ejecutable](STACK.md#t-0021-primera-pantalla) con BuildHub y el eslogan oficial. Configuración mínima, tipos estrictos y compilación estática. | Reproducir la instalación desde el lockfile. Servir dos compilaciones, en `/` y `/buildhub/`. Comprobar recarga y recursos locales sin errores. |
 | T-002.2 | ESLint, Prettier, Vitest y Testing Library para el código existente. | Comprobar formato y análisis estático. Probar el encabezado por su rol y nombre. Verificar que la prueba detecta un fallo deliberado y vuelve a pasar al corregirlo. |

@@ -4,5 +4,5 @@
 - Nombre y referencia de logotipo BuildHub elegidos; reemplazan DevAtlas, NovaDeck y exploraciones Horizon. Se conserva eslogan y dirección violeta.
 - Requisitos y criterios de aceptación, arquitectura, roadmap, protocolos y plantilla de perfil. El perfil privado queda fuera de Git.
 - T-001 completada con revisión de entorno, conexión al repositorio privado y política de ramas aprobada.
-## Software
-Sin versiones ni implementación. No confundir la versión documental con la primera versión v0.1 de software.
+## Software sin publicar
+- 15/12/2026 · T-002.1. Primera pantalla de BuildHub con React, TypeScript y Vite. Compilación estática probada en local para la raíz y la subruta de proyecto. La v0.1 sigue en desarrollo.

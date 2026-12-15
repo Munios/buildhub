@@ -1,5 +1,5 @@
 # Aprendizaje
-Estado inicial: no se han realizado sesiones de implementación ni verificado competencias nuevas. Consultar perfil local si disponible.
+La implementación comenzó en T-002.1. Consultar el perfil local si está disponible. Las comprobaciones del asistente no acreditan por sí solas competencias del propietario.
 Ruta: Git/ramas/diff/reversión (T-001); cliente-servidor, npm, build, TypeScript y arquitectura (0.1); estado, rutas, iframe y DevTools (0.2); datos comunes y PDF (0.3); Markdown seguro (0.4); búsqueda y ciclo de vida (0.5); HTTP, API, CI y despliegue (0.6). Seguridad, accesibilidad y pruebas desde inicio.
 Al finalizar tarea registrar fecha, ID, concepto, explicación breve, archivos reales, cómo comprobar, errores y evidencia de comprensión. Niveles: 0 desconocido, 1 familiarizado, 2 comprendido, 3 aplicado/verificado con IA, 4 autónomo. No subir nivel por una explicación. Evitar repetir fundamentos dominados. El propietario puede delegar escritura, no criterio ni responsabilidad.
 
@@ -13,4 +13,9 @@ Al finalizar tarea registrar fecha, ID, concepto, explicación breve, archivos r
 ## 15/12/2026 · T-002 · Planificación
 
 - Se creó `t-002-fundamentos` desde el primer commit de `main`. Para ver los cambios de esta rama antes de fusionar, usar `git diff main...HEAD -- docs` después del commit. Las modificaciones sin guardar en un commit se revisan aparte con `git diff` y `git diff --staged`.
-- En [T-002.1](../STACK.md#t-0021-primera-pantalla), React y React DOM formarán parte de la aplicación. TypeScript, Vite y los tipos se usarán durante el desarrollo. La prueba pendiente consiste en abrir el resultado compilado bajo `/buildhub/` e identificar qué archivos pide el navegador. Sin cambio de nivel.
+
+## 15/12/2026 · T-002.1 · De React al navegador
+
+- En desarrollo, [index.html](../../index.html) carga [main.tsx](../../src/main.tsx), que monta [App.tsx](../../src/app/App.tsx) dentro de `#root`. La compilación empaqueta el código del navegador. Se comprobó que la vista compilada pide HTML, JavaScript, CSS y el símbolo SVG local.
+- En [App.tsx](../../src/app/App.tsx), `import.meta.env.BASE_URL` permite que la imagen se cargue tanto desde `/buildhub.svg` como desde `/buildhub/buildhub.svg`. Para practicar, abrir la pestaña Red del navegador, recargar la previsualización y localizar la petición del símbolo. Compararla con la del servidor de desarrollo.
+- La regla de `.gitignore` impedía versionar el perfil privado. La primera prueba HTTP local mostró que Vite sí lo servía. Se verificó el bloqueo tras ajustar [la configuración](../../vite.config.ts). Sin cambio de nivel.

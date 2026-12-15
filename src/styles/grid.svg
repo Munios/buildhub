@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-720 -420 1440 840" fill="none">
+  <defs>
+    <pattern id="grid" width="128" height="72" patternUnits="userSpaceOnUse">
+      <path d="M0 0 128 72M0 72 128 0" stroke="#946be7" stroke-opacity=".16"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop stop-color="white"/>
+      <stop offset=".95" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edges">
+      <ellipse rx="740" ry="420" fill="url(#fade)"/>
+    </mask>
+    <linearGradient id="trace">
+      <stop stop-color="#8857f1" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#a378ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#8857f1" stop-opacity="0"/>
+    </linearGradient>
+    <g id="traces">
+      <path d="M64 -36 256 -144 320 -108 512 -216M128 72 320 -36 448 36 640 -72M192 108 320 36 512 144" stroke="url(#trace)"/>
+      <g fill="#ad83ff">
+        <circle cx="256" cy="-144" r="3"/>
+        <circle cx="320" cy="-36" r="2.5"/>
+        <circle cx="448" cy="36" r="4"/>
+        <circle cx="320" cy="36" r="2"/>
+      </g>
+    </g>
+  </defs>
+  <g mask="url(#edges)">
+    <path d="M-720 -420H720V420H-720Z" fill="url(#grid)"/>
+    <use href="#traces"/>
+    <use href="#traces" transform="scale(-1 1)"/>
+  </g>
+</svg>

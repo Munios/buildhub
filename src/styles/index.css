@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  background: #111318;
+  color: #f4f4f6;
+  --accent: #a78bfa;
+  --secondary: #c4bfd4;
+  --halo: #7434d53d;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    background: #f5f6f8;
+    color: #181c24;
+    --accent: #7045c4;
+    --secondary: #545064;
+    --halo: #b797ff40;
+  }
+}
+
+body, h1, p {
+  margin: 0;
+}
+
+main {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: min(4rem, 8svh) 1rem max(4.5rem, min(6rem, 16svh));
+  overflow: clip;
+  text-align: center;
+}
+
+.brand {
+  --mark: clamp(4rem, min(32vw, 21svh), 11rem);
+  position: relative;
+  isolation: isolate;
+}
+
+/* La trama se centra en el símbolo aunque cambien el ancho y la altura del texto. */
+.brand::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--mark) / 2);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, 55rem);
+  height: max(120svh, 42rem);
+  background:
+    radial-gradient(ellipse 29rem 22rem, var(--halo), transparent),
+    url("./grid.svg") center / clamp(42rem, 110vw, 105rem) auto no-repeat;
+}
+
+.brand-mark {
+  display: block;
+  width: var(--mark);
+  height: auto;
+  margin: 0 auto clamp(0.75rem, 4svh, 2.75rem);
+  filter: drop-shadow(0 0.7rem 1.5rem var(--halo));
+}
+
+h1 {
+  font-size: clamp(2.5rem, min(14vw, 15svh), 6rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.tagline {
+  margin-top: 0.85rem;
+  font-size: clamp(1.05rem, min(4.8vw, 5svh), 1.55rem);
+  letter-spacing: 0.015em;
+  color: var(--secondary);
+}
+
+.status {
+  position: absolute;
+  bottom: clamp(1.75rem, 6svh, 4.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--secondary);
+  font: 600 0.75rem/1.5 "JetBrains Mono", Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.status::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.3rem var(--halo);
+}

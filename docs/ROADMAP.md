@@ -12,7 +12,7 @@ Revisar Git, Node LTS compatible, npm, VS Code y entorno del usuario; consultar 
 
 Configurar entorno reproducible, Git, estructura mínima, tokens visuales, traducciones y pruebas base. Preservar la documentación (D-020) y probar el resultado estático bajo una subruta de GitHub Pages desde la primera compilación (D-019).
 
-T-002.1 completada y [verificada en local y en GitHub Pages](STATUS.md) el 15/12/2026. T-002.2 a T-002.6 pendientes. Aplicar R-049 en todos los pasos y revisar los paquetes de cada incremento antes de incorporarlos.
+T-002.1 publicada el 15/12/2026. T-002.2 y T-002.3 [publicadas y verificadas en GitHub Pages](STATUS.md) el 16/12/2026. T-002.4 a T-002.6 pendientes. Aplicar R-049 en todos los pasos y revisar los paquetes de cada incremento antes de incorporarlos.
 
 | ID | Entrega | Cómo verificarla |
 |---|---|---|

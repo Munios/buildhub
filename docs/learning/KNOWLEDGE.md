@@ -23,3 +23,11 @@ Al finalizar tarea registrar fecha, ID, concepto, explicación breve, archivos r
 ## 15/12/2026 · T-002.1 · Primera publicación
 
 La [fusión #1](https://github.com/Munios/buildhub/pull/1) actualizó `main` y activó el [workflow](../../.github/workflows/deploy.yml). El trabajo `build` generó y guardó `dist/` como artefacto. El trabajo `deploy` esperó a que terminara correctamente y publicó ese artefacto. Para comprobar qué versión se publicó, comparar el commit de la [ejecución](https://github.com/Munios/buildhub/actions/runs/49644629930) con el de la fusión. Ambos apuntan a `63d4434`.
+
+## 15/12/2026 · T-002.2 · Probar el significado del encabezado
+
+[App.test.tsx](../../src/app/App.test.tsx) busca un encabezado de nivel 1 con el nombre accesible de BuildHub. Testing Library puede separar las dos partes del nombre al leer el `span` de color. La prueba admite ese espacio y comprueba también el texto visible exacto. Al sustituir temporalmente `h1` por `p`, el texto seguía presente pero la búsqueda falló. Tras restaurarlo, `npm.cmd test` volvió a pasar. La simulación en jsdom no comprueba el diseño visual. Sin cambio de nivel del propietario.
+
+## 16/12/2026 · T-002.3 · Navegar en GitHub Pages
+
+En `/buildhub/#/ajustes`, el navegador solo solicita `/buildhub/` al servidor. React lee el fragmento que empieza por `#` para elegir la vista. Para comprobarlo, abrir Red en las herramientas de desarrollo, filtrar por documentos, pasar de Inicio a Ajustes y recargar. Solo la recarga solicita otro documento. El fragmento sigue en la URL y el estado temporal de React se reinicia. La persistencia se aborda en T-002.5.

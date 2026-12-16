@@ -23,5 +23,7 @@ Fecha de consolidación: 2026-12-15. Aprobadas por el propietario salvo indicaci
 | D-019 | Compatibilidad completa de BuildHub con GitHub Pages obligatoria | Precisa D-003. Verificar los recorridos públicos en el sitio desplegado, sin servidor propio y con 0 € de infraestructura. |
 | D-020 | Proteger la documentación al iniciar el desarrollo | Crear una configuración mínima revisada y conservar los documentos y recursos existentes. Evitar generar una plantilla sobre la raíz ocupada. |
 | D-021 | Primer commit documental en `main` y después ramas por tarea aprobada | Permitir commits verificados, envío de ramas de trabajo y solicitudes de revisión según la [política Git](GITHUB.md). El propietario mantiene el control de las fusiones, permisos y publicación. |
+| D-022 | Usar TypeScript 6.0.3 en T-002.2 con ESLint, Prettier, Vitest y Testing Library | typescript-eslint 8.76.0 requiere TypeScript anterior a 6.1. Revisar la compatibilidad antes de volver a la rama 7. |
+| D-023 | Instalación autorizada de Inter y JetBrains Mono mediante Fontsource, Lucide React y React Router en T-002.3 | Fuentes locales, iconos y navegación por fragmento en GitHub Pages. Versiones en [STACK](STACK.md). |
 
 Pendiente: comprobar marca BuildHub y licencia del repositorio; no afirmar exclusividad. Los detalles de SVG, tamaños, contraste, esquema de catálogo y política de pestañas se concretarán con pruebas durante sus tareas. No convertir una recomendación técnica nueva en aprobación automática.

@@ -19,3 +19,11 @@ Al finalizar tarea registrar fecha, ID, concepto, explicación breve, archivos r
 - En desarrollo, [index.html](../../index.html) carga [main.tsx](../../src/main.tsx), que monta [App.tsx](../../src/app/App.tsx) dentro de `#root`. La compilación empaqueta el código del navegador. Se comprobó que la vista compilada pide HTML, JavaScript, CSS y el símbolo SVG local.
 - En [App.tsx](../../src/app/App.tsx), `import.meta.env.BASE_URL` permite que la imagen se cargue tanto desde `/buildhub.svg` como desde `/buildhub/buildhub.svg`. Para practicar, abrir la pestaña Red del navegador, recargar la previsualización y localizar la petición del símbolo. Compararla con la del servidor de desarrollo.
 - La regla de `.gitignore` impedía versionar el perfil privado. La primera prueba HTTP local mostró que Vite sí lo servía. Se verificó el bloqueo tras ajustar [la configuración](../../vite.config.ts). Sin cambio de nivel.
+
+## 15/12/2026 · T-002.2 · Probar el significado del encabezado
+
+[App.test.tsx](../../src/app/App.test.tsx) busca un encabezado de nivel 1 con el nombre accesible de BuildHub. Testing Library puede separar las dos partes del nombre al leer el `span` de color. La prueba admite ese espacio y comprueba también el texto visible exacto. Al sustituir temporalmente `h1` por `p`, el texto seguía presente pero la búsqueda falló. Tras restaurarlo, `npm.cmd test` volvió a pasar. La simulación en jsdom no comprueba el diseño visual. Sin cambio de nivel del propietario.
+
+## 16/12/2026 · T-002.3 · Navegar en GitHub Pages
+
+En `/buildhub/#/ajustes`, el navegador solo solicita `/buildhub/` al servidor. React lee el fragmento que empieza por `#` para elegir la vista. Para comprobarlo, abrir Red en las herramientas de desarrollo, filtrar por documentos, pasar de Inicio a Ajustes y recargar. Solo la recarga solicita otro documento. El fragmento sigue en la URL y el estado temporal de React se reinicia. La persistencia se aborda en T-002.5.

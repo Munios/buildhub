@@ -1,5 +1,5 @@
 # Stack aprobado
-Entorno revisado en T-002.1. Antes de incorporar cada dependencia, comprobar versiones, compatibilidad, licencias y coste. Registrar lo elegido en `package.json` y la resolución exacta en `package-lock.json`.
+Entorno revisado en T-002.3. Antes de incorporar cada dependencia, comprobar versiones, compatibilidad, licencias y coste. Registrar lo elegido en `package.json` y la resolución exacta en `package-lock.json`.
 
 ## Plan por fases
 
@@ -36,7 +36,7 @@ Windows 11 25H2 x64 (compilación 26200), Windows PowerShell 5.1.26100.10248. En
 
 ## T-002.1 Primera pantalla
 
-Las ocho versiones aprobadas se instalaron y verificaron el 15/12/2026. La licencia de BuildHub sigue pendiente.
+Las ocho versiones iniciales se instalaron y verificaron el 15/12/2026. TypeScript cambió en T-002.2. La licencia de BuildHub sigue pendiente.
 
 | Uso | Paquetes instalados | Licencia | Motivo |
 |---|---|---|---|
@@ -51,4 +51,23 @@ Se crearon el manifiesto privado y los archivos mínimos sin generar una plantil
 
 - [package.json](../package.json) fija las versiones directas. [package-lock.json](../package-lock.json) se generó con `npm.cmd install --package-lock-only --ignore-scripts --fetch-retries=0 --no-fund`. Sus 72 entradas de paquetes incluyen variantes opcionales de plataforma. Todas indicaban el registro oficial y un valor de integridad SHA-512. Las licencias declaradas incluyen MIT, Apache-2.0, MPL-2.0, ISC y BSD-3-Clause. El único script de instalación indicado corresponde a `fsevents`, opcional de macOS.
 - [tsconfig.json](../tsconfig.json) y [tsconfig.node.json](../tsconfig.node.json) separan los tipos del navegador y los de Node. El script `build` ejecuta `typecheck` antes de compilar. [vite.config.ts](../vite.config.ts) usa `/` en desarrollo y `/buildhub/` para compilación y previsualización por defecto.
-- [README](../README.md) contiene los comandos reproducibles. Ver [evidencias locales](STATUS.md) y [prueba pendiente en GitHub Pages](DEPLOYMENT.md).
+- [README](../README.md) contiene los comandos reproducibles. Ver [evidencias](STATUS.md) y [despliegue en GitHub Pages](DEPLOYMENT.md).
+
+## T-002.2 Calidad y pruebas
+
+Se instalaron las ocho herramientas siguientes como dependencias de desarrollo (MIT). Las dependencias del navegador siguen siendo React y React DOM. Se revisó el lockfile actualizado, que incluye 206 entradas de paquetes con variantes de plataforma, origen en el registro de npm e integridad SHA-512.
+
+| Función | Versiones instaladas | Motivo |
+|---|---|---|
+| Análisis estático | ESLint 10.17.0, @eslint/js 10.0.1, typescript-eslint 8.76.0 | Aplicar reglas recomendadas a los archivos TypeScript y TSX. |
+| Formato | Prettier 3.10.3 | Comprobar el código de la aplicación sin reformatear documentación ni archivos generados. |
+| Ejecución de pruebas | Vitest 5.1.2 y jsdom 31.3.0 | Ejecutar las pruebas con Vite y disponer de un DOM simulado en Node. |
+| Interfaz | @testing-library/react 16.3.3 y @testing-library/dom 10.4.2 | Renderizar React 19 y buscar elementos por rol y nombre accesible. |
+
+[typescript-eslint](https://typescript-eslint.io/users/dependency-versions/) 8.76.0 declara compatibilidad con TypeScript `>=4.8.4 <6.1.0`. Se sustituyó 7.0.2 por [6.0.3](https://registry.npmjs.org/typescript/6.0.3) (Apache-2.0) según D-022 sin forzar la resolución de npm.
+
+## T-002.3 Diseño y navegación
+
+D-023 incorpora React Router 8.5.4 (MIT) para HashRouter y Lucide React 1.92.0 (ISC) para los iconos. React Router requiere Node 22.22.0 o posterior. Los paquetes variables de Fontsource para Inter 5.3.2 y JetBrains Mono 5.3.1 (OFL-1.1) aportan los archivos WOFF2 latinos. Vite los sirve junto con el sitio sin peticiones a un proveedor de fuentes. Esta vista usa CSS del proyecto. Tailwind sigue sin instalar.
+
+Al actualizar paquetes de producción, revisar también los [avisos de licencia distribuidos](../public/licenses.txt).

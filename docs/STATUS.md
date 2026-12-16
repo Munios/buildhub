@@ -1,6 +1,13 @@
 # Estado actual
 
-15/12/2026 · Base documental 1.0.0 · [T-002.2](ROADMAP.md) implementada en `t-002-2-calidad`, creada desde `main` en `63d4434`. La v0.1 continúa en desarrollo.
+16/12/2026 · Base documental 1.0.0 · [T-002.3](ROADMAP.md) implementada en `t-002-3-diseno` sobre `3c2a0f9` de la [PR #3](https://github.com/Munios/buildhub/pull/3). La v0.1 continúa en desarrollo.
+
+## Punto de control de T-002.3
+
+- Inicio provisional con ilustración de capas, recursos e historial seleccionado del repositorio. Ajustes ofrece tema de sistema, claro y oscuro, tres acentos, dos densidades y restauración en memoria. La marca conserva el violeta. Barra plegable en escritorio y diálogo de navegación móvil.
+- Se autorizaron los cuatro [paquetes de diseño y navegación](STACK.md#t-0023-diseño-y-navegación). Se revisaron origen, integridad, licencias y lockfile antes de instalar con `npm.cmd install --ignore-scripts --no-fund`. npm añadió seis paquetes contando dos indirectos e informó de cero vulnerabilidades conocidas.
+- En Windows, `npm.cmd run check` pasó con tres pruebas, análisis estático, formato, tipos y compilación. Vite generó dos fuentes WOFF2 locales. En la previsualización de producción bajo `/buildhub/`, Chrome con perfil temporal comprobó carga de ambas fuentes, recarga de `#/ajustes`, historial, recuperación de ruta desconocida, tema del sistema, Tab y flecha derecha. Se probó Escape en móvil y el plegado en escritorio.
+- Se corrigieron el desplazamiento inicial que ocultaba la cabecera y el contraste de Personalizar. Las pruebas finales comprobaron desplazamiento inicial cero, contraste del botón de al menos 4,5 a 1 en ambos temas con acento predeterminado y ausencia de desbordamiento horizontal y errores de consola o red en 320 × 568, 390 × 844, 844 × 390, 1024 × 768 y 1366 × 900. Son emulaciones locales. Quedan la revisión en dispositivos físicos, la auditoría completa de accesibilidad y la verificación pública tras autorizar el despliegue.
 
 ## Punto de control de T-002.2
 
@@ -25,4 +32,4 @@ La [PR #1](https://github.com/Munios/buildhub/pull/1) ya está fusionada. Las ev
 
 ## Cómo retomar
 
-Comprobar el estado de Git según [CONTINUITY](system/CONTINUITY.md). Revisar las solicitudes abiertas antes de fusionar y publicar con autorización. El siguiente paso es planificar T-002.3, diseño y personalización. R-038, R-044, R-045 y la [verificación completa de R-049](DEPLOYMENT.md) siguen pendientes.
+Comprobar Git según [CONTINUITY](system/CONTINUITY.md). Revisar las solicitudes abiertas y coordinar la integración de T-002.2 antes de T-002.3. Sin autorización de fusión, mantener el diseño en su rama. Si se descarta, la base sigue en `3c2a0f9`. El siguiente incremento es T-002.4 (ES/EN). La persistencia se reserva para T-002.5 y la [verificación completa de R-049](DEPLOYMENT.md) sigue pendiente.

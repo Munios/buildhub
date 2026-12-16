@@ -2,7 +2,7 @@
 **Imagine. Build. Explore.**
 Portfolio interactivo, launcher de aplicaciones y laboratorio personal de desarrollo. Público, sin cuenta, dirigido principalmente a empresas tecnológicas. Aplicaciones independientes y coste obligatorio de infraestructura 0 €.
 
-La primera pantalla ejecutable muestra la identidad de BuildHub y se adapta al tema del sistema. El catálogo, el visor y los ajustes siguen pendientes. El proyecto usa React, TypeScript y Vite y deberá funcionar íntegramente en GitHub Pages.
+Inicio presenta BuildHub, sus recursos públicos y una selección de cambios. En `#/ajustes` puedes elegir tema, densidad y color de acento. Las preferencias se conservan al navegar y vuelven a los valores iniciales al recargar. El catálogo y el visor llegarán en T-003. El proyecto usa React, TypeScript y Vite y deberá funcionar íntegramente en GitHub Pages.
 
 ## Inicio
 Leer [START_HERE.md](START_HERE.md) y la [política Git](docs/GITHUB.md). Se ha probado con Node.js 26.15.0 LTS y npm 11.21.3 en Windows. Desde la raíz de una copia limpia, ejecutar en PowerShell lo siguiente.
@@ -22,7 +22,7 @@ Ejecutar `npm.cmd run check` para reproducir los controles de GitHub Actions. El
 |---|---|
 | `npm.cmd run lint` | ESLint revisa JavaScript, TypeScript y TSX sin admitir advertencias. |
 | `npm.cmd run format:check` | Prettier comprueba el formato sin editar archivos. |
-| `npm.cmd test` | Vitest ejecuta la [prueba del encabezado](src/app/App.test.tsx) en un DOM simulado. |
+| `npm.cmd test` | Vitest comprueba el [encabezado, los ajustes y la recuperación de rutas](src/app/App.test.tsx) en un DOM simulado. |
 | `npm.cmd run build` | TypeScript comprueba los tipos y Vite genera la web. |
 
 Una solicitud de revisión hacia `main` ejecuta estos controles sin publicar. Una vez integrado el flujo, un envío a `main` que supere los controles activa la publicación.

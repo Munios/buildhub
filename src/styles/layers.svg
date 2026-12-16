@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 310" fill="none">
+  <defs>
+    <pattern id="grid" width="72" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0 72 40M0 40 72 0" stroke="#ad9aff" stroke-opacity=".2" stroke-width=".8"/>
+    </pattern>
+    <radialGradient id="halo">
+      <stop stop-color="#8054ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#5221d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#f6eaff"/>
+      <stop offset=".23" stop-color="#c5a5ff"/>
+      <stop offset=".64" stop-color="#9462fc"/>
+      <stop offset="1" stop-color="#6222da"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#d7bbff"/>
+      <stop offset=".08" stop-color="#9765fc"/>
+      <stop offset=".46" stop-color="#5a26de"/>
+      <stop offset=".5" stop-color="#bea3ff"/>
+      <stop offset=".54" stop-color="#461aaa"/>
+      <stop offset=".95" stop-color="#703aed"/>
+      <stop offset="1" stop-color="#c4a4ff"/>
+    </linearGradient>
+    <linearGradient id="face" x2="1" y2=".6">
+      <stop stop-color="#956dff"/>
+      <stop offset=".45" stop-color="#371299"/>
+      <stop offset="1" stop-color="#7950fb"/>
+    </linearGradient>
+    <path id="tile" d="M-108 -7 -12 -60Q0 -67 12 -60L108 -7Q120 0 108 7L12 60Q0 67 -12 60L-108 7Q-120 0 -108 -7Z"/>
+    <g id="plate" stroke="#b694ff">
+      <path d="M-114 0V12Q-114 16 -108 19L-12 72Q0 79 12 72L108 19Q114 16 114 12V0" fill="url(#edge)"/>
+      <use href="#tile" fill="url(#face)"/>
+      <use href="#tile" transform="scale(.91)" stroke-opacity=".55"/>
+    </g>
+    <g id="node">
+      <circle r="8" fill="#9469ff" opacity=".23"/>
+      <circle r="3" fill="#e0cdff"/>
+    </g>
+  </defs>
+  <rect width="540" height="310" fill="url(#grid)"/>
+  <ellipse cx="288" cy="170" rx="240" ry="176" fill="url(#halo)"/>
+  <g stroke="#ad90ff" stroke-width="1.25" stroke-linejoin="round">
+    <path d="M-20 89 108 160 144 140 252 200M72 300 216 220M324 200 468 120 504 140 576 100M396 200 468 240 576 180M108 0 216 60 180 80 252 120" opacity=".6"/>
+    <use href="#tile" transform="translate(288 200) scale(1.33)" stroke-dasharray="4 5"/>
+  </g>
+  <use href="#node" x="108" y="160"/>
+  <use href="#node" x="468" y="120"/>
+  <use href="#node" x="468" y="240"/>
+  <use href="#node" x="144" y="260"/>
+  <use href="#node" x="216" y="60"/>
+  <g transform="translate(288 98)">
+    <use href="#plate" y="96"/>
+    <use href="#plate" y="48"/>
+    <use href="#plate"/>
+    <use href="#tile" fill="url(#glass)" stroke="#eee3ff" stroke-width="1.6"/>
+    <use href="#tile" transform="scale(.91)" stroke="white" opacity=".52"/>
+    <path d="M-30 -6 -37 -2Q-41 0 -37 2L-30 6M30 -6 37 -2Q41 0 37 2L30 6M-10 12 10 -12" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

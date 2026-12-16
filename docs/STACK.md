@@ -1,5 +1,5 @@
 # Stack aprobado
-Entorno revisado en T-002.2. Antes de incorporar cada dependencia, comprobar versiones, compatibilidad, licencias y coste. Registrar lo elegido en `package.json` y la resolución exacta en `package-lock.json`.
+Entorno revisado en T-002.3. Antes de incorporar cada dependencia, comprobar versiones, compatibilidad, licencias y coste. Registrar lo elegido en `package.json` y la resolución exacta en `package-lock.json`.
 
 ## Plan por fases
 
@@ -65,3 +65,9 @@ Se instalaron las ocho herramientas siguientes como dependencias de desarrollo (
 | Interfaz | @testing-library/react 16.3.3 y @testing-library/dom 10.4.2 | Renderizar React 19 y buscar elementos por rol y nombre accesible. |
 
 [typescript-eslint](https://typescript-eslint.io/users/dependency-versions/) 8.76.0 declara compatibilidad con TypeScript `>=4.8.4 <6.1.0`. Se sustituyó 7.0.2 por [6.0.3](https://registry.npmjs.org/typescript/6.0.3) (Apache-2.0) según D-022 sin forzar la resolución de npm.
+
+## T-002.3 Diseño y navegación
+
+D-023 incorpora React Router 8.5.4 (MIT) para HashRouter y Lucide React 1.92.0 (ISC) para los iconos. React Router requiere Node 22.22.0 o posterior. Los paquetes variables de Fontsource para Inter 5.3.2 y JetBrains Mono 5.3.1 (OFL-1.1) aportan los archivos WOFF2 latinos. Vite los sirve junto con el sitio sin peticiones a un proveedor de fuentes. Esta vista usa CSS del proyecto. Tailwind sigue sin instalar.
+
+Al actualizar paquetes de producción, revisar también los [avisos de licencia distribuidos](../public/licenses.txt).

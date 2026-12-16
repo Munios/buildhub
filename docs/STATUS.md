@@ -1,25 +1,28 @@
 # Estado actual
 
-16/12/2026 · Base documental 1.0.0 · [T-002.3](ROADMAP.md) implementada en `t-002-3-diseno` sobre `3c2a0f9` de la [PR #3](https://github.com/Munios/buildhub/pull/3). La v0.1 continúa en desarrollo.
+16/12/2026 · Base documental 1.0.0 · T-002.2 y T-002.3 publicadas en [GitHub Pages](https://munios.github.io/buildhub/). La v0.1 continúa en desarrollo.
+
+## Publicación de T-002.2 y T-002.3
+
+- La [PR #4](https://github.com/Munios/buildhub/pull/4) integró el diseño `079af27` y la [PR #3](https://github.com/Munios/buildhub/pull/3) de calidad en `main`. El [flujo de publicación](https://github.com/Munios/buildhub/actions/runs/49766474984) completó la compilación y el despliegue de `256e0f7`.
+- Chrome con perfil temporal sin sesión comprobó el enlace directo a [Ajustes](https://munios.github.io/buildhub/#/ajustes), Inicio, recarga, historial, ruta desconocida, teclado, cambio de tema del sistema y carga de fuentes. Pasaron los cinco tamaños emulados descritos debajo sin errores de red ni consola. Los siete archivos respondieron con HTTP 200. JavaScript, CSS, fuentes y licencias coincidieron byte por byte con la compilación local. El SVG y el HTML de la raíz difieren en los retornos de carro.
 
 ## Punto de control de T-002.3
 
 - Inicio provisional con ilustración de capas, recursos e historial seleccionado del repositorio. Ajustes ofrece tema de sistema, claro y oscuro, tres acentos, dos densidades y restauración en memoria. La marca conserva el violeta. Barra plegable en escritorio y diálogo de navegación móvil.
 - Se autorizaron los cuatro [paquetes de diseño y navegación](STACK.md#t-0023-diseño-y-navegación). Se revisaron origen, integridad, licencias y lockfile antes de instalar con `npm.cmd install --ignore-scripts --no-fund`. npm añadió seis paquetes contando dos indirectos e informó de cero vulnerabilidades conocidas.
 - En Windows, `npm.cmd run check` pasó con tres pruebas, análisis estático, formato, tipos y compilación. Vite generó dos fuentes WOFF2 locales. En la previsualización de producción bajo `/buildhub/`, Chrome con perfil temporal comprobó carga de ambas fuentes, recarga de `#/ajustes`, historial, recuperación de ruta desconocida, tema del sistema, Tab y flecha derecha. Se probó Escape en móvil y el plegado en escritorio.
-- Se corrigieron el desplazamiento inicial que ocultaba la cabecera y el contraste de Personalizar. Las pruebas finales comprobaron desplazamiento inicial cero, contraste del botón de al menos 4,5 a 1 en ambos temas con acento predeterminado y ausencia de desbordamiento horizontal y errores de consola o red en 320 × 568, 390 × 844, 844 × 390, 1024 × 768 y 1366 × 900. Son emulaciones locales. Quedan la revisión en dispositivos físicos, la auditoría completa de accesibilidad y la verificación pública tras autorizar el despliegue.
+- Se corrigieron el desplazamiento inicial que ocultaba la cabecera y el contraste de Personalizar. Las pruebas finales comprobaron desplazamiento inicial cero, contraste del botón de al menos 4,5 a 1 en ambos temas con acento predeterminado y ausencia de desbordamiento horizontal y errores de consola o red en 320 × 568, 390 × 844, 844 × 390, 1024 × 768 y 1366 × 900. Son emulaciones locales. Quedan la revisión en dispositivos físicos y la auditoría completa de accesibilidad.
 
 ## Punto de control de T-002.2
 
-La [PR #1](https://github.com/Munios/buildhub/pull/1) ya está fusionada. Las evidencias de la [publicación de T-002.1](https://github.com/Munios/buildhub/actions/runs/49644629930) están en la [PR #2](https://github.com/Munios/buildhub/pull/2), todavía abierta. Coordinar ambos cambios de documentación antes de fusionar.
-
 - D-022 aprobada. Se ajustó TypeScript y se instalaron las [herramientas de desarrollo](STACK.md#t-0022-calidad-y-pruebas). En Windows, Vite bloqueó el binario de Rolldown. Tras detener el servidor, `npm.cmd ci --ignore-scripts --no-fund` instaló 180 paquetes y npm informó de 0 vulnerabilidades conocidas. Una resolución en carpeta limpia reprodujo el lockfile. Se reinició el servidor local.
 - `npm.cmd run check` pasó con Node 26.15.0 y npm 11.21.3. Incluye ESLint, Prettier, Vitest, tipos y compilación. Se verificó el fallo deliberado de [la prueba del título](../src/app/App.test.tsx) al cambiar el encabezado a párrafo. Se restauró el componente y `npm.cmd test` volvió a pasar.
-- El [workflow](../.github/workflows/deploy.yml) comprueba las solicitudes hacia `main` sin publicar. Consultar el resultado correspondiente a la última revisión con `gh pr checks t-002-2-calidad`. La rama de producción conserva el flujo anterior hasta la fusión autorizada.
 
 ## Evidencias previas
 
-- El repositorio público [Munios/buildhub](https://github.com/Munios/buildhub) publica la [primera pantalla](https://munios.github.io/buildhub/) con [deploy.yml](../.github/workflows/deploy.yml). Aplicar [D-021](GITHUB.md) antes de enviar cambios.
+- La [solicitud #1](https://github.com/Munios/buildhub/pull/1) integró `t-002-fundamentos` en `main` con el commit `63d4434`. La rama de trabajo se conservó. Aplicar [D-021](GITHUB.md) antes de enviar cambios.
+- [Deploy BuildHub #49644629930](https://github.com/Munios/buildhub/actions/runs/49644629930) terminó correctamente el 15/12/2026 a las 20:52 UTC. `gh run view 49644629930` confirmó el éxito de `build` y `deploy` para ese commit.
 - Se autorizó y ejecutó T-002.1 con los [ocho paquetes directos](STACK.md#t-0021-primera-pantalla). Nuevo proyecto mínimo junto a los documentos, sin generador. La vista contiene el símbolo de capas, el título, el eslogan y el estado «En desarrollo». El tema sigue al sistema. El SVG es una primera adaptación de la referencia. Faltan validación de marca a tamaños pequeños, fuentes locales y ajustes.
 - [Instrucciones para arrancar y compilar](../README.md). [Aprendizaje y ejercicio](learning/KNOWLEDGE.md). El catálogo y la navegación no forman parte de T-002.1.
 
@@ -30,6 +33,8 @@ La [PR #1](https://github.com/Munios/buildhub/pull/1) ya está fusionada. Las ev
 3. En Chrome 158 sin interfaz, con perfil temporal y caché desactivada, se probaron el servidor de desarrollo y la previsualización de Vite en ambas bases. Se revisaron carga, recarga, encabezado, eslogan, imagen, recursos locales, consola y desbordamiento en 1440 × 900 y 320 × 568 oscuros, 390 × 844 y 844 × 390 claros. El estado se recortaba en horizontal. Tras ajustar los tamaños y márgenes, las pruebas pasaron sin errores de red ni de consola. Son tamaños emulados, no pruebas en dispositivos físicos.
 4. `git check-ignore -v docs/learning/PROFILE.local.md debug.log node_modules/react/package.json dist/index.html` confirmó las exclusiones. Se corrigió el acceso local al perfil y al registro. Las peticiones directas a ambos devolvieron 403 y la raíz devolvió 200. Ver [SECURITY](SECURITY.md).
 
+5. En la URL pública, HTML, CSS, JavaScript y SVG devolvieron HTTP 200 y coincidieron byte por byte con la compilación local. Se repitieron en Chrome los cuatro tamaños y temas del punto 3, con carga y recarga sin caché. El nombre, eslogan y símbolo se mostraron sin recortes, solapamientos ni errores de consola o red. Esta prueba solo cubre la pantalla de T-002.1.
+
 ## Cómo retomar
 
-Comprobar Git según [CONTINUITY](system/CONTINUITY.md). Revisar las solicitudes abiertas y coordinar la integración de T-002.2 antes de T-002.3. Sin autorización de fusión, mantener el diseño en su rama. Si se descarta, la base sigue en `3c2a0f9`. El siguiente incremento es T-002.4 (ES/EN). La persistencia se reserva para T-002.5 y la [verificación completa de R-049](DEPLOYMENT.md) sigue pendiente.
+Comprobar Git según [CONTINUITY](system/CONTINUITY.md). Partir de main actualizada. El siguiente incremento es T-002.4 (ES/EN). La persistencia se reserva para T-002.5 y la [verificación completa de R-049](DEPLOYMENT.md) sigue pendiente.

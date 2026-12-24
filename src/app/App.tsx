@@ -2,10 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { HashRouter, Link, useLocation } from 'react-router'
 import { Appearance, defaults, themes } from './Appearance'
 import { Home, resources } from './Home'
-import { ArrowUpRight, House, Menu, PanelLeft, Settings, X } from 'lucide-react'
+import {
+  ArrowUpRight,
+  House,
+  Menu,
+  PanelLeft,
+  Settings,
+  X,
+  LayoutGrid,
+} from 'lucide-react'
+import { Launcher } from '../features/launcher/Launcher'
 
 const pages = [
   { path: '/', label: 'Inicio', Icon: House },
+  { path: '/proyectos', label: 'Proyectos', Icon: LayoutGrid },
   { path: '/ajustes', label: 'Ajustes', Icon: Settings },
 ]
 
@@ -19,10 +29,17 @@ export function App() {
 
 function Layout() {
   const { pathname: path } = useLocation()
-  const page = pages.find((item) => item.path === path)
+  const projectRoute = /^\/proyectos(?:\/([a-z0-9-]+))?\/?$/.exec(path)
+  const page = pages.find(
+    (item) => item.path === (projectRoute ? '/proyectos' : path),
+  )
   const title = page?.label ?? 'Página no encontrada'
   const [settings, change] = useState(defaults)
-  const [collapsed, collapse] = useState(false)
+  const normalNavigation = useState(false)
+  const launcherNavigation = useState(true)
+  const [collapsed, collapse] = projectRoute
+    ? launcherNavigation
+    : normalNavigation
   const drawer = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
   const themeIndex = themes.findIndex((t) => t.value === settings.theme)
@@ -131,9 +148,15 @@ function Layout() {
             <Settings />
           </Link>
         </header>
-        <main tabIndex={-1} ref={main}>
+        <main
+          tabIndex={-1}
+          ref={main}
+          className={projectRoute ? 'launcher' : undefined}
+        >
           {path === '/' ? (
             <Home />
+          ) : projectRoute ? (
+            <Launcher id={projectRoute[1]} />
           ) : path === '/ajustes' ? (
             <Appearance settings={settings} change={change} />
           ) : (

@@ -1,0 +1,123 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pixel · Ejemplo de BuildHub</title>
+    <link rel="stylesheet" href="examples.css" />
+    <style>
+      body {
+        background: radial-gradient(circle, #383466, #16132e);
+      }
+      #board {
+        width: min(94%, 52vmin, 330px);
+        margin: 18px auto 0;
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        padding: 6px;
+        border-radius: 10px;
+        gap: 1px;
+        background: #ffffff20;
+      }
+      #board button {
+        aspect-ratio: 1;
+        border: 0;
+        border-radius: 2px;
+        padding: 0;
+      }
+      #board button:hover {
+        opacity: 0.7;
+      }
+      #colors button {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: none;
+      }
+      #colors button[aria-pressed='true'] {
+        box-shadow:
+          0 0 0 3px #201948,
+          0 0 0 5px white;
+      }
+      .row {
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pixel</h1>
+      <p>Elige un color y pinta la cuadrícula.</p>
+      <div class="row" id="colors"></div>
+      <div id="board"></div>
+      <div class="row">
+        <button id="clear">Limpiar</button
+        ><button class="solid" id="restore">Restaurar</button>
+      </div>
+    </main>
+    <script>
+      const colors = [
+        '#232044',
+        '#ff587e',
+        '#ffc79c',
+        '#ffda4b',
+        '#30d7c1',
+        '#997bff',
+      ]
+      const names = [
+        'Fondo',
+        'Rosa',
+        'Melocotón',
+        'Amarillo',
+        'Turquesa',
+        'Violeta',
+      ]
+      const heart = [
+        '0000000000',
+        '0011001100',
+        '0121111110',
+        '0121111110',
+        '0111111110',
+        '0011111100',
+        '0001111000',
+        '0000110000',
+        '0000000000',
+        '0000000000',
+      ]
+      const palette = document.querySelector('#colors'),
+        board = document.querySelector('#board')
+      let selected = 1
+      colors.forEach((color, index) => {
+        const button = document.createElement('button')
+        button.style.background = color
+        button.setAttribute('aria-label', names[index])
+        button.onclick = () => {
+          selected = index
+          for (const item of palette.children)
+            item.setAttribute('aria-pressed', String(item === button))
+        }
+        palette.append(button)
+      })
+      palette.children[selected].click()
+      function draw(clear) {
+        board.replaceChildren()
+        for (let n = 0; n < 100; n++) {
+          const button = document.createElement('button')
+          function paint(i) {
+            button.style.background = colors[i]
+            button.setAttribute(
+              'aria-label',
+              'Celda ' + (n + 1) + ' · ' + names[i],
+            )
+          }
+          paint(clear ? 0 : Number(heart[Math.floor(n / 10)][n % 10]))
+          button.onclick = () => paint(selected)
+          board.append(button)
+        }
+      }
+      draw(false)
+      document.querySelector('#clear').onclick = () => draw(true)
+      document.querySelector('#restore').onclick = () => draw(false)
+    </script>
+  </body>
+</html>

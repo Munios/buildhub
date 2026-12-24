@@ -1,11 +1,19 @@
 # Estado actual
 
-16/12/2026 · Base documental 1.0.0 · T-002.2 y T-002.3 publicadas en [GitHub Pages](https://munios.github.io/buildhub/). La v0.1 continúa en desarrollo.
+24/12/2026 · La [PR #5](https://github.com/Munios/buildhub/pull/5) integró el launcher en main. El [despliegue de 2a53705](https://github.com/Munios/buildhub/actions/runs/51582431293) publicó [Proyectos](https://munios.github.io/buildhub/#/proyectos).
+
+## Punto de control del launcher
+
+- D-024 aplicada. Inicio y Proyectos enlazan con `#/proyectos` y `#/proyectos/:id`. Una tarjeta abre la demo y Ficha muestra sus detalles sin desmontarla. En móvil se alternan lista y visor. Los filtros y el orden son temporales. Los favoritos usan `buildhub:favorites:v1`.
+- El catálogo editorial está vacío. Mantener los tres ejemplos hasta incorporar el primer proyecto real. Seguir el [recordatorio de retirada](ROADMAP.md#recordatorio-para-el-primer-proyecto-real) en esa misma tarea. Las propuestas de interfaz quedan para después de probar la publicación. No se han añadido paquetes. Validación provisional en TypeScript a falta de autorización para Zod. Ver [alta y permisos](INTEGRATION.md).
+- Windows, Node 26.15.0 y npm 11.21.3. Pasó `npm.cmd run check` con 11 pruebas, formato, ESLint, tipos y compilación. En Chrome local con perfil temporal, compilaciones para `/` y `/buildhub/`, se probaron 1440 × 900, 1024 × 768, 844 × 390, 390 × 844 y 320 × 568. Se comprobó el acceso desde Inicio, selección, filtros desplegables, recarga de ruta, historial, apertura y cierre de ficha, plegado y pantalla completa en escritorio y cambio de vista en móvil. En Aurora se cambió el degradado y se verificó que persistía tras consultar la ficha.
+
+- En Chrome con perfil temporal sin caché se verificó la web pública en 1440 × 900 y 390 × 844 emulados. Se probaron Inicio, el catálogo, las demos, la ficha, recarga e historial. En escritorio se comprobó también que cambiar colores en Aurora y consultar su ficha conserva el degradado. Quedan las integraciones reales, sus permisos y las pruebas en dispositivos físicos.
 
 ## Publicación de T-002.2 y T-002.3
 
 - La [PR #4](https://github.com/Munios/buildhub/pull/4) integró el diseño `079af27` y la [PR #3](https://github.com/Munios/buildhub/pull/3) de calidad en `main`. El [flujo de publicación](https://github.com/Munios/buildhub/actions/runs/49766474984) completó la compilación y el despliegue de `256e0f7`.
-- Chrome con perfil temporal sin sesión comprobó el enlace directo a [Ajustes](https://munios.github.io/buildhub/#/ajustes), Inicio, recarga, historial, ruta desconocida, teclado, cambio de tema del sistema y carga de fuentes. Pasaron los cinco tamaños emulados descritos debajo sin errores de red ni consola. Los siete archivos respondieron con HTTP 200. JavaScript, CSS, fuentes y licencias coincidieron byte por byte con la compilación local. El SVG y el HTML de la raíz difieren en los retornos de carro.
+- Chrome con perfil temporal sin sesión comprobó el enlace directo a [Ajustes](https://munios.github.io/buildhub/#/ajustes), Inicio, recarga, historial, ruta desconocida, teclado, cambio de tema del sistema y carga de fuentes. Pasaron los cinco tamaños emulados de T-002.3 sin errores de red ni consola. Los siete archivos respondieron con HTTP 200. JavaScript, CSS, fuentes y licencias coincidieron byte por byte con la compilación local. El SVG y el HTML de la raíz difieren en los retornos de carro.
 
 ## Punto de control de T-002.3
 
@@ -37,4 +45,4 @@
 
 ## Cómo retomar
 
-Comprobar Git según [CONTINUITY](system/CONTINUITY.md). Partir de main actualizada. El siguiente incremento es T-002.4 (ES/EN). La persistencia se reserva para T-002.5 y la [verificación completa de R-049](DEPLOYMENT.md) sigue pendiente.
+Seguir [CONTINUITY](system/CONTINUITY.md) y partir de main actualizada. Revisar las propuestas de interfaz en [ROADMAP](ROADMAP.md). Quedan T-002.4 a T-002.6 y la [verificación completa de R-049](DEPLOYMENT.md).

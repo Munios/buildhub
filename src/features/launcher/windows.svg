@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+ <defs>
+  <linearGradient id="glass" x2=".8" y2="1">
+   <stop stop-color="#decfff"/><stop offset=".45" stop-color="#a383f7"/><stop offset="1" stop-color="#6731cd"/>
+  </linearGradient>
+  <linearGradient id="sky" x2=".4" y2="1"><stop stop-color="#482397"/><stop offset="1" stop-color="#9471ff"/></linearGradient>
+  <g id="window">
+   <rect width="126" height="96" rx="12" fill="url(#glass)" stroke="#d7beff" stroke-width="1.5"/>
+   <rect x="7" y="21" width="112" height="68" rx="7" fill="url(#sky)"/>
+   <path d="M13 11h1m6 0h1m6 0h1" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path id="star" d="M0 -10Q0 0 9 0Q0 0 0 10Q0 0 -9 0Q0 0 0 -10" fill="#aa8afc"/>
+ </defs>
+ <g stroke="#9878ef" stroke-opacity=".3">
+  <ellipse cx="160" cy="111" rx="150" ry="53" transform="rotate(-13 160 111)" stroke-dasharray="3 5"/>
+  <circle cx="160" cy="100" r="95" opacity=".6"/>
+  <circle cx="160" cy="100" r="79"/>
+ </g>
+ <use href="#star" x="80" y="34"/><use href="#star" x="275" y="142"/><use href="#star" x="209" y="24"/>
+ <g transform="translate(30 72) rotate(-16) scale(.8)">
+  <use href="#window"/><circle cx="38" cy="43" r="9" fill="#f3c6ff"/>
+  <path d="M7 79 40 56 60 70 87 42 119 70V82Q119 89 112 89H14Q7 89 7 82Z" fill="#bba7ff"/>
+ </g>
+ <g transform="translate(193 43) rotate(15) scale(.8)">
+  <use href="#window"/><path d="M54 39 82 56 54 72Z" fill="#decfff"/>
+ </g>
+ <g transform="translate(94 47) scale(1.05)">
+  <use href="#window"/>
+  <path d="M45 45 32 55 45 65M81 45 94 55 81 65M68 39 58 71" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <path d="M194 120 230 139 215 143 224 160 214 165 205 148 196 159Z" stroke="#faf7ff" stroke-width="3" stroke-linejoin="round" fill="#7943db"/>
+</svg>

@@ -6,8 +6,9 @@ import {
   Map,
   CodeXml,
   GitCommitHorizontal,
-  SlidersHorizontal,
+  LayoutGrid,
 } from 'lucide-react'
+import { catalog } from '../features/launcher/catalog'
 
 export const repo = 'https://github.com/Munios/buildhub'
 export const resources = [
@@ -51,12 +52,40 @@ export function Home() {
           Build<span>Hub</span>
         </h1>
         <p lang="en">Imagine. Build. Explore.</p>
-        <Link className="primary" to="/ajustes">
-          <SlidersHorizontal />
-          Personalizar
+        <Link className="primary" to="/proyectos">
+          <LayoutGrid />
+          Explorar proyectos
           <ArrowRight />
         </Link>
       </section>
+      {catalog.some((p) => p.featured) && (
+        <section>
+          <h2>Proyectos destacados</h2>
+          <div className="links">
+            {catalog
+              .filter((p) => p.featured)
+              .map((p) => (
+                <Link
+                  key={p.id}
+                  className="card resource"
+                  to={'/proyectos/' + p.id}
+                >
+                  <img
+                    className="cover"
+                    alt=""
+                    src={import.meta.env.BASE_URL + (p.cover ?? 'buildhub.svg')}
+                  />
+                  <ArrowRight className="external" />
+                  <strong>{p.name}</strong>
+                  <p>
+                    {p.example ? 'Ejemplo · ' : ''}
+                    {p.category}
+                  </p>
+                </Link>
+              ))}
+          </div>
+        </section>
+      )}
       <h2>Accesos rápidos</h2>
       <div className="links">
         {resources.map(({ title, Icon, url, description, tone }) => (

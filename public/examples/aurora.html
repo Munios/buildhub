@@ -1,0 +1,126 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aurora · Ejemplo de BuildHub</title>
+    <link rel="stylesheet" href="examples.css" />
+    <style>
+      body {
+        background: #101026;
+      }
+      #sky {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(130deg, #4524cf, #fd8bab);
+      }
+      #sky:before,
+      #sky:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+      #sky:before {
+        background:
+          radial-gradient(ellipse at 85% 115%, #fff7bd 0%, transparent 46%),
+          radial-gradient(ellipse at 0 0, #17ecff99, transparent 58%);
+        mix-blend-mode: screen;
+      }
+      #sky:after {
+        background: repeating-radial-gradient(
+          ellipse 130% 90% at 20% 140%,
+          transparent 0 17px,
+          #fff3 18px,
+          transparent 19px
+        );
+      }
+      main {
+        padding: clamp(18px, 5vmin, 42px);
+        border: 1px solid #ffffff50;
+        background: #110d32aa;
+        box-shadow: 0 20px 70px #2704673b;
+        backdrop-filter: blur(28px);
+        border-radius: 26px;
+      }
+      input[type='color'] {
+        height: 42px;
+        width: 62px;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      input::-webkit-color-swatch {
+        border-radius: 8px;
+        border: 1px solid #ffffff66;
+      }
+      input[type='range'] {
+        accent-color: #fff;
+        width: 100%;
+        margin: 16px 0;
+      }
+      output {
+        font: 13px/1.6 monospace;
+        display: block;
+        padding: 12px;
+        border-radius: 10px;
+        background: #0003;
+        overflow-wrap: anywhere;
+        user-select: all;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sky"></div>
+    <main>
+      <p class="eyebrow">Estudio de color</p>
+      <h1>Aurora</h1>
+      <div class="row">
+        <label>Inicio<input type="color" value="#4524cf" id="start" /></label
+        ><label>Fin<input type="color" value="#fd8bab" id="end" /></label>
+      </div>
+      <input
+        aria-label="Ángulo en grados"
+        type="range"
+        min="0"
+        max="360"
+        value="130"
+      />
+      <output></output>
+      <div class="row"><button class="solid">Mezclar colores</button></div>
+    </main>
+    <script>
+      const [start, end, angle] = document.querySelectorAll('input')
+      function render() {
+        const css =
+          'linear-gradient(' +
+          angle.value +
+          'deg, ' +
+          start.value +
+          ', ' +
+          end.value +
+          ')'
+        document.querySelector('#sky').style.background = css
+        document.querySelector('output').value = css
+      }
+      document.addEventListener('input', render)
+      document.querySelector('button').onclick = () => {
+        for (const swatch of [start, end])
+          swatch.value =
+            '#' +
+            Math.floor(Math.random() * 16777216)
+              .toString(16)
+              .padStart(6, '0')
+        render()
+      }
+      render()
+    </script>
+  </body>
+</html>

@@ -27,3 +27,9 @@ Al finalizar tarea registrar fecha, ID, concepto, explicación breve, archivos r
 ## 16/12/2026 · T-002.3 · Navegar en GitHub Pages
 
 En `/buildhub/#/ajustes`, el navegador solo solicita `/buildhub/` al servidor. React lee el fragmento que empieza por `#` para elegir la vista. Para comprobarlo, abrir Red en las herramientas de desarrollo, filtrar por documentos, pasar de Inicio a Ajustes y recargar. Solo la recarga solicita otro documento. El fragmento sigue en la URL y el estado temporal de React se reinicia. La persistencia se aborda en T-002.5.
+
+## 24/12/2026 · T-003 · La ficha y el visor
+
+[Launcher.tsx](../../src/features/launcher/Launcher.tsx) identifica la demo con el ID del proyecto y un contador de recargas. React conserva el mismo iframe cuando la clave se mantiene. Cambiar de proyecto o confirmar la recarga crea otro marco. El diálogo de la ficha se abre junto al visor.
+
+Para comprobarlo, abrir Aurora, cambiar el degradado y consultar Ficha. Al cerrarla se mantienen los colores. Cancelar la recarga también los conserva y confirmarla devuelve los valores iniciales. [Pruebas del launcher](../../src/features/launcher/Launcher.test.tsx).

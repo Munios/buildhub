@@ -61,5 +61,26 @@
       "url": "examples/pixel.html",
       "embeddable": true
     }
+  },
+  {
+    "id": "nebula",
+    "name": "Nébula",
+    "category": "Videojuegos",
+    "status": "prototype",
+    "tags": ["Arcade", "Naves", "Teclado", "Táctil"],
+    "technologies": ["HTML", "CSS", "JavaScript", "Canvas"],
+    "description": "Una carrera contra una lluvia de meteoritos en un valle de luz.",
+    "goal": "Recoge 12 cristales antes de perder las tres vidas.",
+    "instructions": "Pulsa Jugar y usa las flechas, A/D o arrastra. Activa el escudo con Espacio o su botón. Pausa con P.",
+    "limitations": "La partida se pausa al perder el foco y se reinicia al recargar o cambiar de proyecto. Sin guardado.",
+    "languages": ["Español"],
+    "example": true,
+    "featured": false,
+    "updatedAt": "2026-12-24",
+    "cover": "examples/nebula.svg",
+    "demo": {
+      "url": "examples/nebula.html",
+      "embeddable": true
+    }
   }
 ]

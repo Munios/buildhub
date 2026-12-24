@@ -66,20 +66,18 @@ test('combina búsqueda, etiquetas y filtros. Limpiar restaura la lista', () => 
     target: { value: 'DIBUJO' },
   })
   fireEvent.click(screen.getByRole('button', { name: 'Filtros' }))
-  for (const [name, value] of [
-    ['Categoría', 'Diseño'],
-    ['Tecnología', 'CSS Grid'],
-    ['Estado', 'prototype'],
-  ]) {
-    fireEvent.change(screen.getByRole('combobox', { name }), {
-      target: { value },
-    })
-  }
+  const click = (name: string) =>
+    fireEvent.click(screen.getByRole('button', { name }))
+  click('Incluir Diseño')
+  click('Tecnología')
+  click('Incluir CSS Grid')
+  click('Estado')
+  click('Incluir Prototipo')
   expect(screen.getAllByRole('article')).toHaveLength(1)
   expect(screen.getByRole('link', { name: /Pixel/ })).toBeTruthy()
-  fireEvent.change(screen.getByRole('combobox', { name: 'Estado' }), {
-    target: { value: 'done' },
-  })
+  click('Excluir Prototipo')
+  fireEvent.keyDown(document, { key: 'Escape' })
+  expect(screen.queryByRole('dialog')).toBeNull()
   expect(screen.getByText('Sin resultados')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Limpiar' }))
   expect(screen.getAllByRole('article')).toHaveLength(catalog.length)
@@ -151,4 +149,26 @@ test('sin integración solo se ofrece la apertura externa y sin URL se conserva 
   } finally {
     p.demo = original
   }
+})
+test('tecnologías obligatorias, alternativas y veto sin asignar etiquetas ficticias', () => {
+  const rules = ['HTML', 'CSS', 'JavaScript'].map((value) => ({
+    facet: 'technology' as const,
+    value,
+    exclude: false,
+  }))
+  const filters = {
+    ...initialFilters,
+    rules: [...rules, { ...rules[0], value: 'SVG', exclude: true }],
+  }
+  expect(filterProjects(catalog, filters, []).map((p) => p.id)).not.toContain(
+    'bosque',
+  )
+  expect(filterProjects(catalog, filters, []).map((p) => p.id)).toContain(
+    'aurora',
+  )
+  filters.rules.push({ ...rules[0], value: 'Rust' })
+  expect(filterProjects(catalog, filters, [])).toHaveLength(0)
+  expect(
+    filterProjects(catalog, { ...filters, requireAll: false }, []).length,
+  ).toBeGreaterThan(0)
 })

@@ -37,6 +37,16 @@ El 24/12/2026 se adelanta el launcher sobre T-002.3 por petición del propietari
 | T-003.2 | Visor y ficha independiente (R-010 a R-014, D-024) | Comprobar apertura directa, alternativa externa, recarga, pantalla completa y conservación de la sesión al abrir la ficha. |
 | T-003.3 | Inicio y navegación (R-046, R-048, R-049) | Probar enlaces directos, escritorio y móvil bajo la subruta de Pages sin cuenta. |
 
+### Recordatorio para el primer proyecto real
+
+- [ ] Al incorporar el primer proyecto propio a `src/data/projects.json`, eliminar Aurora, Bosque y Pixel. El catálogo ya los oculta automáticamente, pero sus archivos siguen en la compilación. Retirar `public/examples/`, `src/data/examples.json` y la selección automática de ejemplos. Adaptar las pruebas con datos exclusivos de test, actualizar la guía de integración y comprobar que `dist/` ya no contiene las demos.
+
+### Propuestas para revisar después de probar el launcher publicado
+
+- Sustituir los selectores de categoría y tecnología por botones que abran paneles compactos de selección múltiple. Permitir cerrar con la X, un clic fuera o Escape.
+- Mostrar varias opciones de pestaña en el borde de la barra lateral y confirmar el diseño antes de sustituir el botón de plegado.
+- Presentar alternativas visuales para la cabecera que mantengan la identidad de BuildHub.
+
 ## T-004 · v0.3 — Portfolio
 
 Home completa, fichas, perfil, CV web/PDF y contacto.

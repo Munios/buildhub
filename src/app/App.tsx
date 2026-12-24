@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { HashRouter, Link, useLocation } from 'react-router'
 import { Appearance, defaults, themes } from './Appearance'
 import { Home, resources } from './Home'
@@ -6,13 +6,17 @@ import {
   ArrowUpRight,
   House,
   Menu,
-  PanelLeft,
+  ChevronRight,
+  ChevronLeft,
+  Languages,
   Settings,
   X,
   LayoutGrid,
 } from 'lucide-react'
 import { Launcher } from '../features/launcher/Launcher'
 
+import { QuickSearch } from './QuickSearch'
+import { catalog } from '../features/launcher/catalog'
 const pages = [
   { path: '/', label: 'Inicio', Icon: House },
   { path: '/proyectos', label: 'Proyectos', Icon: LayoutGrid },
@@ -33,6 +37,7 @@ function Layout() {
   const page = pages.find(
     (item) => item.path === (projectRoute ? '/proyectos' : path),
   )
+  const currentProject = catalog.find((p) => p.id === projectRoute?.[1])
   const title = page?.label ?? 'Página no encontrada'
   const [settings, change] = useState(defaults)
   const normalNavigation = useState(false)
@@ -105,7 +110,20 @@ function Layout() {
       data-accent={settings.accent}
       data-collapsed={collapsed}
     >
-      <aside>{navigation}</aside>
+      <aside>
+        <div className="nav-scroll">{navigation}</div>
+        <button
+          className="edge nav-edge"
+          aria-expanded={!collapsed}
+          title={collapsed ? 'Expandir barra lateral' : 'Plegar barra lateral'}
+          aria-label={
+            collapsed ? 'Expandir barra lateral' : 'Plegar barra lateral'
+          }
+          onClick={() => collapse(!collapsed)}
+        >
+          {collapsed ? <ChevronRight /> : <ChevronLeft />}
+        </button>
+      </aside>
       <dialog aria-label="Menú" ref={drawer}>
         <button
           aria-label="Cerrar menú"
@@ -118,23 +136,36 @@ function Layout() {
       <div className="workspace">
         <header>
           <button
-            className="desktop"
-            aria-expanded={!collapsed}
-            aria-label={
-              collapsed ? 'Expandir barra lateral' : 'Plegar barra lateral'
-            }
-            onClick={() => collapse(!collapsed)}
-          >
-            <PanelLeft />
-          </button>
-          <button
             className="mobile"
             aria-label="Abrir menú"
             onClick={() => drawer.current?.showModal()}
           >
             <Menu />
           </button>
-          <strong>{title}</strong>
+          <div className="crumbs">
+            {page?.path !== '/' && (
+              <>
+                <Link className="home-crumb" to="/" aria-label="Ir a Inicio">
+                  <House />
+                </Link>
+                <ChevronRight className="home-crumb" />
+              </>
+            )}
+            {currentProject ? (
+              <>
+                <Link to="/proyectos">Proyectos</Link>
+                <ChevronRight />
+                <strong>{currentProject.name}</strong>
+              </>
+            ) : (
+              <strong>{title}</strong>
+            )}
+          </div>
+          <QuickSearch pages={pages} />
+          <span className="language" title="Cambio de idioma pendiente">
+            <Languages />
+            ES <span>Pendiente</span>
+          </span>
           <button
             className="theme"
             aria-label={'Tema actual ' + label + '. Cambiar a ' + next.label}

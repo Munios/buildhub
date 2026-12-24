@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
   font-family: Inter;
   font-style: normal;
   font-weight: 100 900;
@@ -117,8 +117,16 @@ aside {
   position: sticky;
   top: 0;
   height: 100dvh;
-  overflow: auto;
+  padding: 0;
   flex: none;
+  z-index: 2;
+}
+.nav-scroll {
+  height: 100%;
+  overflow: auto;
+  padding: 0 16px;
+  white-space: nowrap;
+  overflow-x: hidden;
 }
 dialog {
   margin: 0;
@@ -204,7 +212,7 @@ header {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 var(--space);
+  padding: 0 clamp(14px, 2vw, 32px);
 }
 header :is(a, button),
 .shell > dialog button {
@@ -215,13 +223,12 @@ header :is(a, button),
   color: var(--secondary);
 }
 header strong {
-  padding-left: 20px;
-  border-left: 1px solid var(--border);
-  margin-left: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 600;
 }
 .theme {
-  margin-left: auto;
   font-size: 14px;
   padding: 0 10px;
   gap: 8px;
@@ -500,9 +507,7 @@ svg.check {
   header {
     padding: 0 10px;
   }
-  header strong {
-    padding-left: 12px;
-  }
+
   main {
     padding: var(--space) 16px;
   }
@@ -573,5 +578,183 @@ svg.check {
   }
   .resource:hover {
     transform: translateY(-2px);
+  }
+}
+.edge {
+  position: absolute;
+  right: -20px;
+  top: calc(50% - 34px);
+  height: 68px;
+  width: 21px;
+  border-radius: 0 12px 12px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 0;
+  justify-content: center;
+  z-index: 2;
+  color: var(--secondary);
+  box-shadow: 3px 1px 5px #18144109;
+}
+.nav-edge {
+  top: 40%;
+}
+.edge:hover,
+.edge:focus-visible {
+  background: var(--accent);
+  color: var(--surface);
+}
+.edge svg.lucide {
+  width: 16px;
+}
+.crumbs,
+.language,
+.quick-box > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.crumbs {
+  min-width: 0;
+  font-size: 14px;
+  flex: 1;
+}
+.crumbs a {
+  min-width: 0;
+  padding: 0 3px;
+}
+.crumbs svg.lucide {
+  width: 15px;
+  color: var(--secondary);
+}
+header .quick {
+  width: clamp(245px, 29vw, 430px);
+  justify-content: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  padding: 0 12px;
+  gap: 8px;
+  margin-right: auto;
+}
+.quick svg.lucide,
+.language svg.lucide {
+  width: 17px;
+}
+kbd {
+  font:
+    11px 'JetBrains Mono',
+    monospace;
+  margin-left: auto;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px 6px;
+  background: var(--surface);
+}
+.language {
+  font-size: 13px;
+  color: var(--secondary);
+  margin-left: 14px;
+  border-right: 1px solid var(--border);
+  padding-right: 14px;
+}
+.language span {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.quick-box {
+  margin: 12vh auto 0;
+  height: auto;
+  max-height: 75dvh;
+  padding: 14px;
+  width: min(510px, 94vw);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+.quick-box > div {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.quick-box input {
+  background: none;
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 8px;
+}
+.quick-box a {
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 10px;
+  color: var(--text);
+}
+.quick-box a:hover {
+  color: var(--accent);
+}
+@media (min-width: 1200px) {
+  header .quick {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  header {
+    position: relative;
+  }
+  .crumbs {
+    max-width: 31%;
+  }
+  .language {
+    margin-left: auto;
+  }
+}
+@media (max-width: 1199px) {
+  .language span {
+    display: none;
+  }
+  .theme span {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  header .quick {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .quick span,
+  kbd {
+    display: none;
+  }
+}
+@media (max-width: 610px) {
+  .language,
+  .crumbs .home-crumb,
+  .crumbs:has(a:not(.home-crumb)) strong,
+  .crumbs > svg {
+    display: none;
+  }
+  header {
+    gap: 2px;
+  }
+  .crumbs {
+    font-size: 13px;
+  }
+  .theme {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  aside {
+    transition: width 0.2s ease;
+  }
+  .edge {
+    transition:
+      background 0.16s,
+      color 0.16s;
   }
 }

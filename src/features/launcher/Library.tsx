@@ -165,9 +165,12 @@ export function Library({
                 <Cover project={p} />
                 <div className="entry-details">
                   <strong>{p.name}</strong>
+                  <span className="category-name">{p.category}</span>
                   <div className="tags">
-                    {p.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
+                    {p.technologies.map((tag) => (
+                      <span key={tag} data-tech={tag}>
+                        {tag}
+                      </span>
                     ))}
                   </div>
                   <span className="state" data-status={p.status}>

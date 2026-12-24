@@ -6,6 +6,10 @@ En Inicio, pulsa **Explorar proyectos** para abrir `#/proyectos`. Busca por nomb
 
 El catálogo muestra ejemplos interactivos mientras no haya proyectos propios. Consulta la [guía de integración](docs/INTEGRATION.md) para añadir una aplicación. BuildHub usa React, TypeScript y Vite y se compila para GitHub Pages.
 
+Usa **Ctrl + K** o **Cmd + K** desde BuildHub para buscar páginas y proyectos. En **Filtros → Tecnología**, incluye o excluye nombres y elige «Todas» o «Alguna». En escritorio, arrastra el borde del catálogo o usa sus flechas de teclado. El doble clic restablece el ancho. Las pestañas laterales pliegan los paneles.
+
+Para probar el teclado dentro del visor, abre `#/proyectos/nebula` y pulsa **Jugar**. Mueve la nave con A/D, las flechas o arrastrando. Espacio activa el escudo y P pausa la partida. Al salir del marco, la partida se pausa.
+
 ## Inicio
 Leer [START_HERE.md](START_HERE.md) y la [política Git](docs/GITHUB.md). Se ha probado con Node.js 26.15.0 LTS y npm 11.21.3 en Windows. Desde la raíz de una copia limpia, ejecutar en PowerShell lo siguiente.
 

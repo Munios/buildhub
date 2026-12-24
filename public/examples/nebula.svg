@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a092b"/><stop offset=".34" stop-color="#372080"/><stop offset=".64" stop-color="#d94b99"/><stop offset=".8" stop-color="#ff9a76"/><stop offset="1" stop-color="#491276"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff5a8"/><stop offset=".45" stop-color="#ff9261"/><stop offset="1" stop-color="#fa278b"/></linearGradient>
+<radialGradient id="shine"><stop stop-color="#ff975f" stop-opacity=".85"/><stop offset="1" stop-color="#ff5773" stop-opacity="0"/></radialGradient>
+<clipPath id="disc"><circle cx="400" cy="370" r="152"/></clipPath>
+<linearGradient id="grid" x2="0" y2="1"><stop stop-color="#762795"/><stop offset=".4" stop-color="#1b124b"/><stop offset="1" stop-color="#090724"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V720H0Z"/>
+<circle cx="400" cy="370" r="310" fill="url(#shine)"/>
+<g clip-path="url(#disc)" fill="url(#sun)">
+<path d="M230 210H570V330H230ZM230 334H570V355H230ZM230 361H570V380H230ZM230 388H570V405H230ZM230 415H570V430H230ZM230 442H570V455H230ZM230 470H570V480H230Z"/>
+</g>
+<path fill="#78286e" d="M0 342 118 415 214 357 329 452 384 431 430 451 540 380 617 405 718 326 800 375V550H0Z"/>
+<path fill="#3c185d" d="M0 368 57 321 166 410 190 400 289 475 430 466 527 430 564 439 690 350 735 383 800 312V550H0Z"/>
+<path fill="#190f44" d="M0 393 83 430 146 410 254 488 353 496 405 507 462 496 532 487 606 443 635 452 755 397 800 414V550H0Z"/>
+<path fill="url(#grid)" d="M0 521H800V720H0Z"/>
+<g stroke="#c463ff" opacity=".38" fill="none"><path d="M400 500L-800 720M400 500L-700 720M400 500L-600 720M400 500L-500 720M400 500L-400 720M400 500L-300 720M400 500L-200 720M400 500L-100 720M400 500L0 720M400 500L100 720M400 500L200 720M400 500L300 720M400 500L400 720M400 500L500 720M400 500L600 720M400 500L700 720M400 500L800 720M400 500L900 720M400 500L1000 720M400 500L1100 720M400 500L1200 720M400 500L1300 720M400 500L1400 720M400 500L1500 720M400 500L1600 720M0 522H800M0 526H800M0 532H800M0 541H800M0 554H800M0 573H800M0 602H800M0 645H800M0 710H800"/></g>
+<g transform="translate(400 395) scale(5.5)"><g stroke-linejoin="round"><path fill="#40efff" d="M-12 9 0 42 12 9Z"/><path fill="#fff" d="M-6 10 0 32 6 10Z"/><path fill="#7246e7" stroke="#ada7ff" stroke-width="2" d="M0 -31 36 20 9 13 0 18 -9 13 -36 20Z"/><path fill="#eee7ff" d="M0 -31 15 11 0 5 -15 11Z"/><path fill="#24254d" d="M0 -20 7 0 0 -3 -7 0Z"/><path fill="#57f8ff" d="M0 -15 4 -5 0 -6 -4 -5Z"/><path fill="#fc7cbe" d="M24 7 30 16 24 14ZM-24 7 -30 16 -24 14Z"/></g></g></svg>

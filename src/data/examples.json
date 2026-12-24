@@ -5,7 +5,7 @@
     "category": "Diseño",
     "status": "done",
     "tags": ["Color", "CSS"],
-    "technologies": ["CSS", "JavaScript"],
+    "technologies": ["HTML", "CSS", "JavaScript"],
     "description": "Generador visual de degradados de dos colores con código CSS.",
     "goal": "Explorar combinaciones de color y reutilizar el degradado base en una web.",
     "instructions": "Cambia los colores y el ángulo o pulsa Mezclar colores. Selecciona la línea CSS para copiarla.",
@@ -26,7 +26,7 @@
     "category": "Productividad",
     "status": "prototype",
     "tags": ["Enfoque", "Tiempo"],
-    "technologies": ["JavaScript", "SVG"],
+    "technologies": ["HTML", "CSS", "JavaScript", "SVG"],
     "description": "Temporizador de concentración con un paisaje de montaña.",
     "goal": "Dedicar una sesión breve a una sola tarea.",
     "instructions": "Elige la duración y pulsa Iniciar. Puedes pausar y reiniciar la cuenta atrás.",
@@ -47,7 +47,7 @@
     "category": "Diseño",
     "status": "prototype",
     "tags": ["Dibujo", "Pixel art"],
-    "technologies": ["CSS Grid", "JavaScript"],
+    "technologies": ["HTML", "CSS", "CSS Grid", "JavaScript"],
     "description": "Editor de pixel art con seis colores y un lienzo de 10 × 10.",
     "goal": "Dibujar un icono sencillo desde el teclado o la pantalla táctil.",
     "instructions": "Selecciona un color y pulsa las celdas que quieras pintar. El primer color borra.",
@@ -59,6 +59,27 @@
     "cover": "examples/pixel.svg",
     "demo": {
       "url": "examples/pixel.html",
+      "embeddable": true
+    }
+  },
+  {
+    "id": "nebula",
+    "name": "Nébula",
+    "category": "Videojuegos",
+    "status": "prototype",
+    "tags": ["Arcade", "Naves", "Teclado", "Táctil"],
+    "technologies": ["HTML", "CSS", "JavaScript", "Canvas"],
+    "description": "Una carrera contra una lluvia de meteoritos en un valle de luz.",
+    "goal": "Recoge 12 cristales antes de perder las tres vidas.",
+    "instructions": "Pulsa Jugar y usa las flechas, A/D o arrastra. Activa el escudo con Espacio o su botón. Pausa con P.",
+    "limitations": "La partida se pausa al perder el foco y se reinicia al recargar o cambiar de proyecto. Sin guardado.",
+    "languages": ["Español"],
+    "example": true,
+    "featured": false,
+    "updatedAt": "2026-12-24",
+    "cover": "examples/nebula.svg",
+    "demo": {
+      "url": "examples/nebula.html",
       "embeddable": true
     }
   }

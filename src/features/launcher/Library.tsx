@@ -2,7 +2,7 @@
 import { Link } from 'react-router'
 import {
   Search,
-  SlidersHorizontal,
+  CalendarDays,
   Star,
   X,
   SearchX,
@@ -12,17 +12,7 @@ import {
 import { catalog, statuses, type Project } from './catalog'
 import { filterProjects, initialFilters } from './filters'
 
-const choices = {
-  category: [...new Set(catalog.map((p) => p.category))].sort(),
-  technology: [...new Set(catalog.flatMap((p) => p.technologies))].sort(),
-  status: Object.keys(statuses),
-}
-const labels = {
-  category: 'Categoría',
-  technology: 'Tecnología',
-  status: 'Estado',
-}
-const keys = Object.keys(choices) as (keyof typeof choices)[]
+import { FilterMenu, displayValue } from './FilterMenu'
 
 export function Cover({ project }: { project: Project }) {
   return (
@@ -54,11 +44,11 @@ export function Library({
   onSelect: () => void
 }) {
   const [filters, setFilters] = useState(initialFilters)
-  const [expanded, expand] = useState(false)
+
   const [favorites, setFavorites] = useState(readFavorites)
   const [temporary, setTemporary] = useState(false)
   const results = filterProjects(catalog, filters, favorites)
-  const applied = keys.filter((key) => filters[key])
+
   function toggle(id: string) {
     const next = favorites.includes(id)
       ? favorites.filter((item) => item !== id)
@@ -87,49 +77,23 @@ export function Library({
               }
             />
           </div>
-          <button
-            className="filter-toggle"
-            aria-expanded={expanded}
-            onClick={() => expand(!expanded)}
-          >
-            <SlidersHorizontal />
-            Filtros
-          </button>
+          <FilterMenu filters={filters} update={setFilters} />
         </div>
-        {expanded && (
-          <div className="facets">
-            {keys.map((key) => (
-              <label key={key}>
-                {labels[key]}
-                <select
-                  value={filters[key]}
-                  onChange={(e) =>
-                    setFilters({ ...filters, [key]: e.target.value })
-                  }
-                >
-                  <option value="">Cualquiera</option>
-                  {choices[key].map((value) => (
-                    <option key={value} value={value}>
-                      {key === 'status'
-                        ? statuses[value as Project['status']]
-                        : value}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-          </div>
-        )}
-        {applied.length > 0 && (
+        {filters.rules.length > 0 && (
           <div className="chips">
-            {applied.map((key) => (
+            {filters.rules.map((rule) => (
               <button
-                key={key}
-                onClick={() => setFilters({ ...filters, [key]: '' })}
+                key={rule.facet + rule.value}
+                className={rule.exclude ? 'negative' : ''}
+                onClick={() =>
+                  setFilters({
+                    ...filters,
+                    rules: filters.rules.filter((r) => r !== rule),
+                  })
+                }
               >
-                {key === 'status'
-                  ? statuses[filters.status as Project['status']]
-                  : filters[key]}{' '}
+                {rule.exclude ? 'Sin ' : ''}
+                {displayValue(rule.facet, rule.value)}
                 <X />
               </button>
             ))}
@@ -162,15 +126,27 @@ export function Library({
         <span aria-live="polite">
           {results.length} {results.length === 1 ? 'proyecto' : 'proyectos'}
         </span>
-        <ArrowDownAZ />
-        <select
-          aria-label="Ordenar proyectos"
-          value={filters.order}
-          onChange={(e) => setFilters({ ...filters, order: e.target.value })}
+        <button
+          title="Cambiar orden"
+          onClick={() =>
+            setFilters({
+              ...filters,
+              order: filters.order === 'name' ? 'date' : 'name',
+            })
+          }
         >
-          <option value="name">Nombre</option>
-          <option value="date">Recientes</option>
-        </select>
+          {filters.order === 'name' ? (
+            <>
+              <ArrowDownAZ />
+              Nombre
+            </>
+          ) : (
+            <>
+              <CalendarDays />
+              Recientes
+            </>
+          )}
+        </button>
       </div>
       <div className="entries">
         {results.map((p) => {
@@ -189,9 +165,12 @@ export function Library({
                 <Cover project={p} />
                 <div className="entry-details">
                   <strong>{p.name}</strong>
+                  <span className="category-name">{p.category}</span>
                   <div className="tags">
-                    {p.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
+                    {p.technologies.map((tag) => (
+                      <span key={tag} data-tech={tag}>
+                        {tag}
+                      </span>
                     ))}
                   </div>
                   <span className="state" data-status={p.status}>

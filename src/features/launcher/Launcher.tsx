@@ -9,8 +9,8 @@ import {
   Info,
   Maximize,
   Minimize,
-  PanelLeftClose,
-  PanelLeftOpen,
+  ChevronLeft,
+  ChevronRight,
   RotateCw,
   X,
 } from 'lucide-react'
@@ -42,6 +42,8 @@ function Details({ project, close }: { project: Project; close: () => void }) {
         <dd>{project.instructions}</dd>
         <dt>Tecnologías</dt>
         <dd>{project.technologies.join(' · ')}</dd>
+        <dt>Etiquetas</dt>
+        <dd>{project.tags.join(' · ')}</dd>
         <dt>Categoría</dt>
         <dd>{project.category}</dd>
         <dt>Idiomas</dt>
@@ -171,20 +173,85 @@ export function Launcher({ id }: { id?: string }) {
   const screenLabel = maximized
     ? 'Salir de pantalla completa'
     : 'Pantalla completa'
+  const [width, resize] = useState(360)
+  const [dragging, drag] = useState(false)
+  const dragOffset = useRef(0)
+  const pane = useRef<HTMLDivElement>(null)
+  const [limit, setLimit] = useState(520)
+  useEffect(() => {
+    const parent = pane.current?.parentElement
+    if (!parent || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(([entry]) =>
+      setLimit(
+        Math.min(520, Math.max(308, Math.floor(entry.contentRect.width - 390))),
+      ),
+    )
+    observer.observe(parent)
+    return () => observer.disconnect()
+  }, [])
+  const size = Math.min(limit, width)
+  function setSize(value: number) {
+    resize(Math.min(limit, Math.max(308, value)))
+  }
   const toggleLabel = hidden ? 'Mostrar proyectos' : 'Ocultar proyectos'
   return (
     <div
       className="launcher-grid"
       data-hidden={hidden}
+      data-drag={dragging}
       data-browse={viewingList}
     >
-      <Library
-        active={id}
-        onSelect={() => {
-          browse(undefined)
-          showHelp(false)
-        }}
-      />
+      <div
+        className="library-pane"
+        ref={pane}
+        style={{ width: hidden ? 0 : size }}
+      >
+        <Library
+          active={id}
+          onSelect={() => {
+            browse(undefined)
+            showHelp(false)
+          }}
+        />
+        {!hidden && (
+          <div
+            role="separator"
+            aria-label="Ancho del catálogo"
+            aria-orientation="vertical"
+            aria-valuenow={size}
+            aria-valuemin={308}
+            aria-valuemax={limit}
+            tabIndex={0}
+            className="splitter"
+            title="Arrastra o usa las flechas. Doble clic para restablecer"
+            onDoubleClick={() => resize(360)}
+            onPointerDown={(e) => {
+              dragOffset.current = e.clientX - size
+              e.currentTarget.setPointerCapture(e.pointerId)
+              drag(true)
+            }}
+            onPointerMove={(e) => {
+              if (dragging) setSize(Math.round(e.clientX - dragOffset.current))
+            }}
+            onLostPointerCapture={() => drag(false)}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                e.preventDefault()
+                setSize(size + (e.key === 'ArrowRight' ? 16 : -16))
+              }
+            }}
+          />
+        )}
+        <button
+          className="edge toggle-library"
+          title={toggleLabel}
+          aria-label={toggleLabel}
+          aria-expanded={!hidden}
+          onClick={() => hide(!hidden)}
+        >
+          {hidden ? <ChevronRight /> : <ChevronLeft />}
+        </button>
+      </div>
       <section
         ref={viewer}
         tabIndex={-1}
@@ -195,14 +262,6 @@ export function Launcher({ id }: { id?: string }) {
         <div className="viewer-tools">
           {!maximized && (
             <>
-              <button
-                className="toggle-library"
-                title={toggleLabel}
-                aria-label={toggleLabel}
-                onClick={() => hide(!hidden)}
-              >
-                {hidden ? <PanelLeftOpen /> : <PanelLeftClose />}
-              </button>
               <button
                 className="back-library"
                 aria-label="Volver a proyectos"

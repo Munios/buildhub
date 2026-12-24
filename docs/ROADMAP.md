@@ -39,13 +39,13 @@ El 24/12/2026 se adelanta el launcher sobre T-002.3 por petición del propietari
 
 ### Recordatorio para el primer proyecto real
 
-- [ ] Al incorporar el primer proyecto propio a `src/data/projects.json`, eliminar Aurora, Bosque y Pixel. El catálogo ya los oculta automáticamente, pero sus archivos siguen en la compilación. Retirar `public/examples/`, `src/data/examples.json` y la selección automática de ejemplos. Adaptar las pruebas con datos exclusivos de test, actualizar la guía de integración y comprobar que `dist/` ya no contiene las demos.
+- [ ] Al incorporar el primer proyecto propio a `src/data/projects.json`, eliminar Aurora, Bosque, Nébula y Pixel. El catálogo ya los oculta automáticamente, pero sus archivos siguen en la compilación. Retirar `public/examples/`, `src/data/examples.json` y la selección automática de ejemplos. Revisar las tecnologías de prueba, adaptar las pruebas con datos exclusivos de test, actualizar la guía de integración y comprobar que `dist/` ya no contiene las demos.
 
-### Propuestas para revisar después de probar el launcher publicado
+### T-003.4 · Refinamiento del launcher
 
-- Sustituir los selectores de categoría y tecnología por botones que abran paneles compactos de selección múltiple. Permitir cerrar con la X, un clic fuera o Escape.
-- Mostrar varias opciones de pestaña en el borde de la barra lateral y confirmar el diseño antes de sustituir el botón de plegado.
-- Presentar alternativas visuales para la cabecera que mantengan la identidad de BuildHub.
+- T-003.4.1 · Filtros múltiples y exclusión. Comprobar anclaje, cierre, combinaciones y opciones sin proyectos.
+- T-003.4.2 · Cabecera, tarjetas, pestañas verticales y ancho ajustable. Revisar teclado, puntero, móvil y movimiento reducido.
+- T-003.4.3 · Minijuego de ejemplo. Probar foco, controles, pausa y aislamiento en el visor.
 
 ## T-004 · v0.3 — Portfolio
 

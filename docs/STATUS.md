@@ -1,11 +1,20 @@
 # Estado actual
 
+## 24/12/2026 · T-003.4 en revisión
+
+Rama `t-003-4-interfaz` desde `main` en `7c139e5`. Implementadas las decisiones D-025 y D-026 sin paquetes nuevos. Los commits `55c17fb`, `4b16cda` y `eb1f7ad` separan filtros, interfaz y Nébula. El buscador rápido cubre las páginas actuales y los proyectos. El idioma sigue pendiente de T-002.4. Consultar [filtros y datos](DATA.md) y el [recordatorio de retirada](ROADMAP.md#recordatorio-para-el-primer-proyecto-real).
+
+- En Windows con Node 26.15.0 y npm 11.21.3 pasó `npm.cmd run check` con 14 pruebas. En Chrome local se comprobaron compilaciones en la raíz y bajo `/buildhub/` a 1440 × 900, 1024 × 768, 844 × 390, 390 × 844 y 320 × 568. Se verificaron posición del panel, inclusión, exclusión, cierre exterior, apertura de búsqueda, ajuste del ancho y plegado en escritorio.
+- En `#/proyectos/nebula` se comprobó la carga en cinco tamaños. Se probó movimiento por teclado y escudo en escritorio, arrastre táctil emulado en móvil y pausa al abrir la ficha. Faltan pruebas en dispositivos físicos y la verificación pública tras autorizar la fusión y publicación. Para volver a la versión anterior usar como referencia `7c139e5`.
+
+## Publicación anterior
+
 24/12/2026 · La [PR #5](https://github.com/Munios/buildhub/pull/5) integró el launcher en main. El [despliegue de 2a53705](https://github.com/Munios/buildhub/actions/runs/51582431293) publicó [Proyectos](https://munios.github.io/buildhub/#/proyectos).
 
 ## Punto de control del launcher
 
 - D-024 aplicada. Inicio y Proyectos enlazan con `#/proyectos` y `#/proyectos/:id`. Una tarjeta abre la demo y Ficha muestra sus detalles sin desmontarla. En móvil se alternan lista y visor. Los filtros y el orden son temporales. Los favoritos usan `buildhub:favorites:v1`.
-- El catálogo editorial está vacío. Mantener los tres ejemplos hasta incorporar el primer proyecto real. Seguir el [recordatorio de retirada](ROADMAP.md#recordatorio-para-el-primer-proyecto-real) en esa misma tarea. Las propuestas de interfaz quedan para después de probar la publicación. No se han añadido paquetes. Validación provisional en TypeScript a falta de autorización para Zod. Ver [alta y permisos](INTEGRATION.md).
+- El catálogo editorial está vacío. Mantener los ejemplos hasta incorporar el primer proyecto real. Validación provisional en TypeScript a falta de autorización para Zod. Ver [alta y permisos](INTEGRATION.md).
 - Windows, Node 26.15.0 y npm 11.21.3. Pasó `npm.cmd run check` con 11 pruebas, formato, ESLint, tipos y compilación. En Chrome local con perfil temporal, compilaciones para `/` y `/buildhub/`, se probaron 1440 × 900, 1024 × 768, 844 × 390, 390 × 844 y 320 × 568. Se comprobó el acceso desde Inicio, selección, filtros desplegables, recarga de ruta, historial, apertura y cierre de ficha, plegado y pantalla completa en escritorio y cambio de vista en móvil. En Aurora se cambió el degradado y se verificó que persistía tras consultar la ficha.
 
 - En Chrome con perfil temporal sin caché se verificó la web pública en 1440 × 900 y 390 × 844 emulados. Se probaron Inicio, el catálogo, las demos, la ficha, recarga e historial. En escritorio se comprobó también que cambiar colores en Aurora y consultar su ficha conserva el degradado. Quedan las integraciones reales, sus permisos y las pruebas en dispositivos físicos.

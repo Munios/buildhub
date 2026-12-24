@@ -37,3 +37,7 @@ En `/buildhub/#/ajustes`, el navegador solo solicita `/buildhub/` al servidor. R
 [Launcher.tsx](../../src/features/launcher/Launcher.tsx) identifica la demo con el ID del proyecto y un contador de recargas. React conserva el mismo iframe cuando la clave se mantiene. Cambiar de proyecto o confirmar la recarga crea otro marco. El diálogo de la ficha se abre junto al visor.
 
 Para comprobarlo, abrir Aurora, cambiar el degradado y consultar Ficha. Al cerrarla se mantienen los colores. Cancelar la recarga también los conserva y confirmarla devuelve los valores iniciales. [Pruebas del launcher](../../src/features/launcher/Launcher.test.tsx).
+
+## 24/12/2026 · T-003.4 · Filtrar sin alterar los datos
+
+El componente [FilterMenu](../../src/features/launcher/FilterMenu.tsx) combina las tecnologías de los proyectos con nombres de prueba mediante un conjunto que elimina duplicados. [filterProjects](../../src/features/launcher/filters.ts) evalúa las reglas contra las tecnologías reales. Para practicar, incluir HTML, CSS y JavaScript en modo Todas y excluir Canvas. Nébula desaparece de la lista. Incluir Rust dejará la lista vacía mientras ningún ejemplo lo use. El visor conserva la aplicación seleccionada durante el filtrado.

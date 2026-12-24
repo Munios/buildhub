@@ -26,5 +26,7 @@ Fecha de consolidación: 2026-12-15. Aprobadas por el propietario salvo indicaci
 | D-022 | Usar TypeScript 6.0.3 en T-002.2 con ESLint, Prettier, Vitest y Testing Library | typescript-eslint 8.76.0 requiere TypeScript anterior a 6.1. Revisar la compatibilidad antes de volver a la rama 7. |
 | D-023 | Instalación autorizada de Inter y JetBrains Mono mediante Fontsource, Lucide React y React Router en T-002.3 | Fuentes locales, iconos y navegación por fragmento en GitHub Pages. Versiones en [STACK](STACK.md). |
 | D-024 | Opción C del launcher | Al seleccionar un proyecto se abre directamente la aplicación disponible. Un botón independiente permite consultar su ficha completa. |
+| D-025 | Filtros múltiples con exclusión y panel anclado bajo el botón | Permitir que una búsqueda exija varias tecnologías y descarte otras. Incluir opciones sin proyectos para probar el filtrado. |
+| D-026 | Pestañas verticales animadas, catálogo ajustable, tarjetas renovadas y cabecera de escritorio | Mantener la identidad de BuildHub y el acceso móvil. Mostrar el idioma pendiente e incorporar un minijuego temporal para comprobar los controles del visor. |
 
 Pendiente: comprobar marca BuildHub y licencia del repositorio; no afirmar exclusividad. Los detalles de SVG, tamaños, contraste, esquema de catálogo y política de pestañas se concretarán con pruebas durante sus tareas. No convertir una recomendación técnica nueva en aprobación automática.

@@ -172,3 +172,35 @@ test('tecnologías obligatorias, alternativas y veto sin asignar etiquetas ficti
     filterProjects(catalog, { ...filters, requireAll: false }, []).length,
   ).toBeGreaterThan(0)
 })
+
+test('una tecnología de prueba se puede buscar, incluir y excluir sin perder el visor', () => {
+  openLauncher('/nebula')
+  const frame = screen.getByTitle('Nébula')
+  const click = (name: string) =>
+    fireEvent.click(screen.getByRole('button', { name }))
+  click('Filtros')
+  click('Tecnología')
+  fireEvent.change(
+    screen.getByRole('searchbox', { name: 'Buscar tecnología' }),
+    { target: { value: 'rust' } },
+  )
+  click('Incluir Rust')
+  expect(screen.getByText('Sin resultados')).toBeTruthy()
+  click('Excluir Rust')
+  expect(screen.getAllByRole('article')).toHaveLength(catalog.length)
+  fireEvent.pointerDown(document.body)
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(screen.getByText('Sin Rust')).toBeTruthy()
+  expect(screen.getByTitle('Nébula')).toBe(frame)
+})
+
+test('el teclado ajusta el catálogo y el doble clic restaura su ancho', () => {
+  openLauncher()
+  const separator = screen.getByRole('separator', {
+    name: 'Ancho del catálogo',
+  })
+  fireEvent.keyDown(separator, { key: 'ArrowRight' })
+  expect(separator.getAttribute('aria-valuenow')).toBe('376')
+  fireEvent.doubleClick(separator)
+  expect(separator.getAttribute('aria-valuenow')).toBe('360')
+})

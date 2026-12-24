@@ -39,7 +39,7 @@ El 24/12/2026 se adelanta el launcher sobre T-002.3 por petición del propietari
 
 ### Recordatorio para el primer proyecto real
 
-- [ ] Al incorporar el primer proyecto propio a `src/data/projects.json`, eliminar Aurora, Bosque y Pixel. El catálogo ya los oculta automáticamente, pero sus archivos siguen en la compilación. Retirar `public/examples/`, `src/data/examples.json` y la selección automática de ejemplos. Adaptar las pruebas con datos exclusivos de test, actualizar la guía de integración y comprobar que `dist/` ya no contiene las demos.
+- [ ] Al incorporar el primer proyecto propio a `src/data/projects.json`, eliminar Aurora, Bosque, Nébula y Pixel. El catálogo ya los oculta automáticamente, pero sus archivos siguen en la compilación. Retirar `public/examples/`, `src/data/examples.json` y la selección automática de ejemplos. Revisar las tecnologías de prueba, adaptar las pruebas con datos exclusivos de test, actualizar la guía de integración y comprobar que `dist/` ya no contiene las demos.
 
 ### T-003.4 · Refinamiento del launcher
 

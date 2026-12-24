@@ -175,6 +175,7 @@ export function Launcher({ id }: { id?: string }) {
     : 'Pantalla completa'
   const [width, resize] = useState(360)
   const [dragging, drag] = useState(false)
+  const dragOffset = useRef(0)
   const pane = useRef<HTMLDivElement>(null)
   const [limit, setLimit] = useState(520)
   useEffect(() => {
@@ -225,16 +226,12 @@ export function Launcher({ id }: { id?: string }) {
             title="Arrastra o usa las flechas. Doble clic para restablecer"
             onDoubleClick={() => resize(360)}
             onPointerDown={(e) => {
+              dragOffset.current = e.clientX - size
               e.currentTarget.setPointerCapture(e.pointerId)
               drag(true)
             }}
             onPointerMove={(e) => {
-              if (dragging && pane.current)
-                setSize(
-                  Math.round(
-                    e.clientX - pane.current.getBoundingClientRect().left,
-                  ),
-                )
+              if (dragging) setSize(Math.round(e.clientX - dragOffset.current))
             }}
             onLostPointerCapture={() => drag(false)}
             onKeyDown={(e) => {

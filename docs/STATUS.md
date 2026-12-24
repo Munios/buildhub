@@ -1,6 +1,13 @@
 # Estado actual
 
-16/12/2026 · Base documental 1.0.0 · [T-002.3](ROADMAP.md) implementada en `t-002-3-diseno` sobre `3c2a0f9` de la [PR #3](https://github.com/Munios/buildhub/pull/3). La v0.1 continúa en desarrollo.
+24/12/2026 · T-003.1 a T-003.3 en revisión en `t-003-launcher`, desde `main` en `256e0f7`. La [publicación de T-002.3](https://github.com/Munios/buildhub/actions/runs/49766474984) sigue siendo la referencia en producción. Conservar las evidencias de la [PR documental #2](https://github.com/Munios/buildhub/pull/2) al integrar los documentos.
+
+## Punto de control del launcher
+
+- D-024 aplicada. Inicio y Proyectos enlazan con `#/proyectos` y `#/proyectos/:id`. Una tarjeta abre la demo y Ficha muestra sus detalles sin desmontarla. En móvil se alternan lista y visor. Los filtros y el orden son temporales. Los favoritos usan `buildhub:favorites:v1`.
+- El catálogo editorial está vacío. Se prepararon tres ejemplos de prueba identificados como tales y separados del portfolio. Revisar su inclusión antes de publicar. No se han añadido paquetes. Validación provisional en TypeScript a falta de autorización para Zod. Ver [alta y permisos](INTEGRATION.md).
+- Windows, Node 26.15.0 y npm 11.21.3. Pasó `npm.cmd run check` con 11 pruebas, formato, ESLint, tipos y compilación. En Chrome local con perfil temporal, compilaciones para `/` y `/buildhub/`, se probaron 1440 × 900, 1024 × 768, 844 × 390, 390 × 844 y 320 × 568. Se comprobó el acceso desde Inicio, selección, filtros desplegables, recarga de ruta, historial, apertura y cierre de ficha, plegado y pantalla completa en escritorio y cambio de vista en móvil. En Aurora se cambió el degradado y se verificó que persistía tras consultar la ficha.
+- Faltan URLs de aplicaciones reales, validación de sus permisos y comportamiento ante bloqueos, prueba en dispositivos físicos y verificación pública del launcher. Sin autorización de fusión o publicación del launcher.
 
 ## Punto de control de T-002.3
 
@@ -32,4 +39,4 @@ La [PR #1](https://github.com/Munios/buildhub/pull/1) ya está fusionada. Las ev
 
 ## Cómo retomar
 
-Comprobar Git según [CONTINUITY](system/CONTINUITY.md). Revisar las solicitudes abiertas y coordinar la integración de T-002.2 antes de T-002.3. Sin autorización de fusión, mantener el diseño en su rama. Si se descarta, la base sigue en `3c2a0f9`. El siguiente incremento es T-002.4 (ES/EN). La persistencia se reserva para T-002.5 y la [verificación completa de R-049](DEPLOYMENT.md) sigue pendiente.
+Seguir [CONTINUITY](system/CONTINUITY.md), revisar las ramas abiertas y probar el launcher según [INTEGRATION](INTEGRATION.md). La base estable para volver a la versión publicada es `256e0f7`. Faltan T-002.4 a T-002.6 y la [verificación completa de R-049](DEPLOYMENT.md).

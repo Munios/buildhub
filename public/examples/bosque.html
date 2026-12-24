@@ -1,0 +1,102 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bosque · Ejemplo de BuildHub</title>
+    <link rel="stylesheet" href="examples.css" />
+    <style>
+      body {
+        background:
+          linear-gradient(#10243135, #071f21af),
+          url('bosque.svg') center/cover #133e35;
+        text-shadow: 0 2px 14px #002321;
+      }
+      h1 {
+        font:
+          italic 42px Georgia,
+          serif;
+      }
+      output {
+        display: block;
+        font: 600 clamp(60px, 18vmin, 128px)/1.2 system-ui;
+        letter-spacing: -0.06em;
+        font-variant-numeric: tabular-nums;
+      }
+      button {
+        background: #102e2db3;
+      }
+      button:hover {
+        background: #0b211f;
+      }
+      button[aria-pressed='true'] {
+        background: white;
+        color: #103131;
+      }
+      .row {
+        gap: 7px;
+      }
+      button {
+        padding: 9px 12px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Tiempo de enfoque</p>
+      <h1>Bosque</h1>
+      <div class="row" id="minutes">
+        <button>5 min</button><button>15 min</button
+        ><button aria-pressed="true">25 min</button>
+      </div>
+      <output role="timer">25:00</output>
+      <div class="row">
+        <button class="solid" id="start">Iniciar</button
+        ><button id="reset">Reiniciar</button>
+      </div>
+    </main>
+    <script>
+      const start = document.querySelector('#start')
+      let duration = 1500,
+        remaining = duration,
+        deadline = 0
+      function render() {
+        if (deadline)
+          remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
+        if (!remaining) deadline = 0
+        document.querySelector('output').value = [
+          Math.floor(remaining / 60),
+          remaining % 60,
+        ]
+          .map((n) => String(n).padStart(2, '0'))
+          .join(':')
+        start.textContent = deadline
+          ? 'Pausar'
+          : remaining
+            ? 'Iniciar'
+            : 'Repetir'
+      }
+      function reset() {
+        deadline = 0
+        remaining = duration
+        render()
+      }
+      document.querySelector('#reset').onclick = reset
+      start.onclick = () => {
+        if (!remaining) remaining = duration
+        deadline = deadline ? 0 : Date.now() + remaining * 1000
+        render()
+      }
+      const buttons = document.querySelectorAll('#minutes button')
+      for (const button of buttons)
+        button.onclick = () => {
+          duration = parseInt(button.textContent) * 60
+          for (const item of buttons)
+            item.setAttribute('aria-pressed', String(item === button))
+          reset()
+        }
+      setInterval(render, 250)
+    </script>
+  </body>
+</html>

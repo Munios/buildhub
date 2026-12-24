@@ -1,0 +1,65 @@
+﻿[
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "category": "Diseño",
+    "status": "done",
+    "tags": ["Color", "CSS"],
+    "technologies": ["CSS", "JavaScript"],
+    "description": "Generador visual de degradados de dos colores con código CSS.",
+    "goal": "Explorar combinaciones de color y reutilizar el degradado base en una web.",
+    "instructions": "Cambia los colores y el ángulo o pulsa Mezclar colores. Selecciona la línea CSS para copiarla.",
+    "limitations": "El código reproduce el degradado base, sin las texturas de la vista.",
+    "languages": ["Español"],
+    "example": true,
+    "featured": true,
+    "updatedAt": "2026-12-24",
+    "cover": "examples/aurora.svg",
+    "demo": {
+      "url": "examples/aurora.html",
+      "embeddable": true
+    }
+  },
+  {
+    "id": "bosque",
+    "name": "Bosque",
+    "category": "Productividad",
+    "status": "prototype",
+    "tags": ["Enfoque", "Tiempo"],
+    "technologies": ["JavaScript", "SVG"],
+    "description": "Temporizador de concentración con un paisaje de montaña.",
+    "goal": "Dedicar una sesión breve a una sola tarea.",
+    "instructions": "Elige la duración y pulsa Iniciar. Puedes pausar y reiniciar la cuenta atrás.",
+    "limitations": "Cambiar la duración reinicia la sesión. No emite alarmas ni guarda el tiempo al salir.",
+    "languages": ["Español"],
+    "example": true,
+    "featured": true,
+    "updatedAt": "2026-12-24",
+    "cover": "examples/bosque.svg",
+    "demo": {
+      "url": "examples/bosque.html",
+      "embeddable": true
+    }
+  },
+  {
+    "id": "pixel",
+    "name": "Pixel",
+    "category": "Diseño",
+    "status": "prototype",
+    "tags": ["Dibujo", "Pixel art"],
+    "technologies": ["CSS Grid", "JavaScript"],
+    "description": "Editor de pixel art con seis colores y un lienzo de 10 × 10.",
+    "goal": "Dibujar un icono sencillo desde el teclado o la pantalla táctil.",
+    "instructions": "Selecciona un color y pulsa las celdas que quieras pintar. El primer color borra.",
+    "limitations": "El dibujo vive en memoria. Limpiar o restaurar reemplaza el lienzo.",
+    "languages": ["Español"],
+    "example": true,
+    "featured": true,
+    "updatedAt": "2026-12-24",
+    "cover": "examples/pixel.svg",
+    "demo": {
+      "url": "examples/pixel.html",
+      "embeddable": true
+    }
+  }
+]

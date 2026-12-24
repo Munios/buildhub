@@ -129,7 +129,7 @@ dialog {
 dialog::backdrop {
   background: #0b0a19a6;
 }
-dialog button {
+.shell > dialog button {
   position: absolute;
   right: 10px;
   top: 10px;
@@ -183,7 +183,7 @@ header :is(a, button):hover,
   background: var(--bg);
 }
 nav [aria-current],
-label:has(:checked) {
+.appearance label:has(:checked) {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, var(--surface));
 }
@@ -207,7 +207,7 @@ header {
   padding: 0 var(--space);
 }
 header :is(a, button),
-dialog button {
+.shell > dialog button {
   min-width: 40px;
   height: 40px;
   border-radius: 8px;
@@ -357,6 +357,25 @@ code {
 .resource:hover {
   border-color: var(--accent);
 }
+.resource:has(.cover) {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  padding-right: 36px;
+  overflow-wrap: anywhere;
+}
+.resource .cover {
+  grid-row: span 2;
+}
+.resource:has(.cover) strong {
+  align-self: end;
+}
+.resource:has(.cover) p {
+  align-self: start;
+}
+.resource:has(.cover) .external {
+  top: calc(50% - 10px);
+  right: 12px;
+}
 .resource .external {
   position: absolute;
   top: 20px;
@@ -441,7 +460,7 @@ label:hover,
 label:has(:checked) {
   border-color: var(--accent);
 }
-input {
+.appearance input {
   position: absolute;
   opacity: 0;
   width: 1px;
